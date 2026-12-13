@@ -97,7 +97,6 @@ title: Home
             </span>
             {% if paper.highlight %}<span class="badge is-highlight">{{ paper.highlight }}</span>{% endif %}
             {% for b in paper.extra_badges %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span>{% endfor %}
-            {% if paper.tag %}<span class="badge-tag">{{ paper.tag }}</span>{% endif %}
           </div>
           {% if paper.image %}
           {% assign figure_url = paper.image | relative_url | append: '?v=' | append: art_version %}

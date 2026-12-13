@@ -1,9 +1,8 @@
 # Publication list rendered on the home page.
 #
 # Fields
-#   title            : paper title (the P# badge is added automatically from `tag`)
-#   tag              : unified paper reference key, e.g. P11, P10, P9;
-#                      omit it to list a paper without a reference number
+#   title            : paper title
+#   tag              : stable anchor used by research links and paper dialogs
 #   authors          : HTML allowed; wrap your own name in <span class='me'>...</span>
 #   author_role      : optional first/co-first label after your own name
 #   venue            : optional long-form venue line under the authors. Left unset
