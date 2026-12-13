@@ -13,8 +13,7 @@
   <meta name="author" content="{{ page.author | default: 'Hyosoon Jang (장효순)' }}">
   <meta name="keywords" content="{{ page.keywords | default: 'Hyosoon Jang, 장효순, Machine Learning, Drug Discovery, Protein Structure Prediction, Co-folding, Foundation Models, GFlowNets, Diffusion Models, LLM, KAIST' }}">
   <meta name="robots" content="{{ page.robots | default: 'index, follow' }}">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#233e46">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <meta property="og:title" content="{{ info.name }}">
@@ -58,7 +57,14 @@
 
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="topbar-name" href="{{ '/' | relative_url }}">{{ info.name }}</a>
+      <a class="topbar-name" href="{{ '/' | relative_url }}" aria-label="{{ info.name | escape }} home">
+        <svg class="home-mark" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#81a99d" d="M6 10h3V8h3V6h4v2h-3v2h-3v2H6zM6 13h3v2h4v2h4v2h-5v-2H8v-2H6zM17 7h2v11h-2z"/>
+          <path d="M2 9h4v1h1v4H6v1H2v-1H1v-4h1zM16 2h4v1h1v4h-1v1h-4V7h-1V3h1z"/>
+          <path fill="#e9b76a" d="M16 16h4v1h1v4h-1v1h-4v-1h-1v-4h1z"/>
+        </svg>
+        <span>{{ info.name }}</span>
+      </a>
       <nav class="nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#publications">Publications</a>

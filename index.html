@@ -168,7 +168,7 @@ title: Home
         {% if paper.results %}
         <dialog class="paper-dialog" id="results-{{ paper.tag }}" aria-label="Results for {{ paper.title | strip_html | escape }}">
           <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
-          <img src="{{ paper.results.figure | relative_url }}" alt="{{ paper.results.caption | escape }}" loading="lazy">
+          <img src="{{ paper.results.figure | relative_url }}?v={{ art_version }}" alt="{{ paper.results.caption | escape }}" loading="lazy">
           <p class="figure-caption">{{ paper.results.caption | escape }}</p>
         </dialog>
         {% endif %}

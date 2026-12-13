@@ -1,16 +1,28 @@
 """Redraw the SoupFold structure prediction results using only the numbers
 printed on the original figure (totals, +Soup gains, GPCR and glue values)."""
+from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
+
+from fontTools.ttLib.woff2 import decompress
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 
-SP = sys.argv[1]
-for w in (400, 600):
-    fm.fontManager.addfont(f"{SP}/fonts/PublicSans-{w}.ttf")
+# Matplotlib builds vary in their WOFF2 support. Decode the site's faces once
+# for this run, using fonttools[woff], and keep them available through savefig.
+research_dir = Path(__file__).resolve().parents[1]
+font_dir = research_dir.parent / "fonts"
+font_cache = TemporaryDirectory()
+for style in ("regular", "semibold"):
+    source = font_dir / f"fine-grid-sans-{style}.woff2"
+    ttf = Path(font_cache.name) / f"{source.stem}.ttf"
+    decompress(source, ttf)
+    fm.fontManager.addfont(ttf)
+
 plt.rcParams.update({
-    "font.family": "Public Sans", "font.size": 10.5,
+    "font.family": "Fine Grid Sans", "font.size": 10.5,
     "axes.spines.top": False, "axes.spines.right": False,
     "axes.edgecolor": "#c9c6bf", "axes.linewidth": .8,
     "xtick.color": "#4a4a52", "ytick.color": "#91919b",
@@ -77,5 +89,6 @@ for i, (name, d) in enumerate(hard.items()):
 from matplotlib.patches import Patch
 fig.legend(handles=[Patch(color=BASE, label="Base model"), Patch(color=SOUP, label="With SoupFold")],
            loc="lower center", ncol=2, frameon=False, fontsize=9.5, bbox_to_anchor=(.5, -.01))
-fig.savefig(f"{SP}/soupfold_results_v2.png", bbox_inches="tight", facecolor="white", pad_inches=.2)
+output = Path(sys.argv[1]) / "soupfold_results_v2.png" if len(sys.argv) > 1 else research_dir / "soupfold_results.png"
+fig.savefig(output, bbox_inches="tight", facecolor="white", pad_inches=.2)
 print("saved")
