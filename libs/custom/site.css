@@ -533,8 +533,11 @@ a.paper-thumb { position: relative; display: block; cursor: zoom-in; }
   .hero-role, .hero-adviser { font-size: 15px; }
   .hero-links { font-size: 14px; }
 
-  .stage-art { height: clamp(72px, 7.5vw, 86px); margin-bottom: 8px; }
-  .stage-name { font-size: 18px; line-height: 1.18; }
+  .dde { padding-block: 18px 20px; }
+  .pipeline-heading { font-size: 25px; margin-bottom: 10px; }
+  .stage-art { height: clamp(66px, 6.6vw, 76px); margin-bottom: 6px; }
+  .stage-name { font-size: 17px; line-height: 1.2; }
+  .stage-status { margin-top: 4px; }
   .stage-papers { gap: 10px; padding-top: 10px; }
   .stage-title { font-size: 14px; }
   .stage-meta { font-size: 12px; }
@@ -544,6 +547,9 @@ a.paper-thumb { position: relative; display: block; cursor: zoom-in; }
   .paper-authors { font-size: 15px; }
   .paper-meta { font-size: 13px; }
   .paper-note, .paper-venue, .paper-links .btn { font-size: 14px; }
+}
+@media (min-width: 1104px) {
+  .stage-name br { display: none; }
 }
 @media (max-width: 820px) {
   .intro-spread { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 26px; }
