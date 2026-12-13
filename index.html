@@ -4,49 +4,41 @@ title: Home
 ---
 {% assign info = site.data.main_info %}
 
-<!-- ========== HERO ========== -->
-<header class="wrap hero">
-  <div class="hero-identity">
+<div class="wrap intro-spread">
+  <header class="hero">
     <h1>{{ info.name }}</h1>
-    <p class="hero-role">{{ info.title }}<span class="role-separator"> &middot; </span><span class="affiliation">{{ info.affiliation }}</span></p>
-  </div>
-  <img class="hero-photo" src="{{ info.profile_pic | relative_url }}"
-       alt="{{ info.name }}" width="148" height="148" fetchpriority="high" decoding="async">
-  <nav class="hero-links" aria-label="Profile links">
-    <a href="#publications">Publications</a>
-    <a href="mailto:{{ info.email }}">Email</a>
-    {% if info.google_scholar %}<a href="{{ info.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}
-    {% if info.github %}<a href="{{ info.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-    {% if info.linkedin %}<a href="{{ info.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-  </nav>
-</header>
-
-<!-- ========== ABOUT ========== -->
-<section class="wrap section" id="about">
-  <div class="about-intro">
-    <h2 class="section-title">About</h2>
-    <div class="prose">
-      <p>
-        I'm Hyosoon Jang, a second-year Ph.D. student advised by
-        <a href="https://sungsoo-ahn.github.io/" target="_blank" rel="noopener">Sungsoo Ahn</a>
-        at KAIST. My goal is to build an in-house state-of-the-art drug design engine
-        (DDE) that anyone can access and use.
-      </p>
-      <p>
-        As cutting-edge models in drug discovery
-        are increasingly kept proprietary or released under restrictive licenses, the
-        gap between industry and open research keeps widening, and I want to help close
-        it. My work spans five stages: target discovery, structure prediction, binding
-        affinity, design and optimization, and ADMET.
-      </p>
+    <img class="hero-photo" src="{{ info.profile_pic | relative_url }}"
+         alt="{{ info.name }}" width="148" height="148" fetchpriority="high" decoding="async">
+    <div class="hero-identity">
+      <p class="hero-role">{{ info.title }} (second year)<br>{{ info.affiliation }}</p>
+      <p class="hero-adviser">Advised by <a href="https://sungsoo-ahn.github.io/" target="_blank" rel="noopener">Sungsoo Ahn</a></p>
     </div>
-  </div>
+    <nav class="hero-links" aria-label="Profile links">
+      <a href="#publications">Publications</a>
+      <span class="contact-links">
+        <a href="mailto:{{ info.email }}">Email</a>
+        {% if info.google_scholar %}<a href="{{ info.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}
+        {% if info.github %}<a href="{{ info.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if info.linkedin %}<a href="{{ info.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      </span>
+    </nav>
+  </header>
 
-  {% assign art_version = site.time | date: '%Y%m%d%H%M%S' %}
-  {% assign rs = site.data.research %}
-  {% if rs.stages %}
-  <div class="dde" role="group" aria-labelledby="dde-heading">
-    <h3 class="pipeline-heading" id="dde-heading">Drug Design Engine (DDE)</h3>
+  <section id="about" class="about-intro" aria-labelledby="about-heading">
+    <h2 class="section-title" id="about-heading">About</h2>
+    <div class="prose">
+      <p class="research-goal">My goal is to build an in-house drug design engine that anyone can access and use.</p>
+      <p>As cutting-edge models in drug discovery are increasingly kept proprietary or released under restrictive licenses, the gap between industry and open research keeps widening. I want to help close it.</p>
+    </div>
+  </section>
+</div>
+
+{% assign art_version = site.time | date: '%Y%m%d%H%M%S' %}
+{% assign rs = site.data.research %}
+{% if rs.stages %}
+<section class="research-spread" aria-labelledby="dde-heading">
+  <div class="wrap dde">
+    <h2 class="pipeline-heading" id="dde-heading">Drug Design Engine (DDE)</h2>
     <ol class="pipeline">
       {% for st in rs.stages %}
       <li class="stage is-{{ st.status }}{% if st.theme %} stage-theme-{{ st.theme | escape }}{% endif %}">
@@ -63,10 +55,12 @@ title: Home
             {% assign pub = site.data.publications.papers | where: "tag", p.tag | first %}
             {% if p.venue %}{% assign v = p.venue %}{% else %}{% capture v %}{{ pub.venue_short }}{% if pub.year %}&nbsp;{{ pub.year }}{% endif %}{% endcapture %}{% endif %}
             <span class="stage-title"><a href="#{{ p.tag }}">{{ p.label }}</a></span>
-            {% assign venue_lines = v | strip | split: '<br>' %}
-            <span class="stage-tag">
-              <span class="stage-meta"><span>{{ venue_lines | first }}</span>{% if pub.highlight contains 'Oral' %}<span class="stage-badge stage-oral">Oral</span>{% endif %}</span>
-              {% for venue_line in venue_lines offset:1 %}<span class="stage-venue-detail">{{ venue_line }}</span>{% endfor %}
+            {% assign venue_text = v | strip | downcase %}
+            {% assign venue_kind = pub.venue_kind | default: 'preprint' %}
+            {% if venue_text contains 'workshop' %}{% assign venue_kind = 'workshop' %}{% elsif venue_text contains 'preprint' %}{% assign venue_kind = 'preprint' %}{% endif %}
+            <span class="stage-meta">
+              <span class="stage-venue is-{{ venue_kind | escape }}">{{ v | strip | replace: '<br>', ' ' }}</span>
+              {% if pub.highlight contains 'Oral' %}<span class="stage-oral">Oral</span>{% endif %}
             </span>
             {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
           </li>
@@ -77,8 +71,8 @@ title: Home
       {% endfor %}
     </ol>
   </div>
-  {% endif %}
 </section>
+{% endif %}
 
 <!-- ========== PUBLICATIONS ========== -->
 {% assign papers = site.data.publications.papers | where: "selected", "y" %}
@@ -89,76 +83,86 @@ title: Home
   </div>
 
   <div class="papers">
-    {% for paper in papers %}
-    <article class="paper{% unless paper.image %} no-thumb{% endunless %}"{% if paper.tag %} id="{{ paper.tag }}"{% endif %}>
-      {% if paper.image %}
-      {% assign figure_url = paper.image | relative_url | append: '?v=' | append: art_version %}
-      <a class="paper-thumb" href="{{ figure_url }}" aria-label="View figure for {{ paper.title | strip_html | escape }}">
-        <img src="{{ figure_url }}" alt="{{ paper.image_alt | default: paper.title | strip_html | escape }}"
-             loading="lazy" decoding="async">
-        <svg class="zoom-mark" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
-          <circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4.5 4.5M4.5 7h5M7 4.5v5"/>
-        </svg>
-      </a>
-      {% endif %}
-
-      <h3 class="paper-title">{{ paper.title }}</h3>
-      <div class="paper-body">
-        <div class="paper-meta">
-          {% if paper.tag %}<span class="badge-tag">{{ paper.tag }}</span>{% endif %}
-          <span class="badge{% if paper.venue_short contains 'Workshop' %} is-workshop{% elsif paper.venue_kind %} is-{{ paper.venue_kind | escape }}{% endif %}">
-            {{ paper.venue_short }}{% if paper.year %} {{ paper.year }}{% endif %}
-          </span>
-          {% if paper.highlight %}<span class="badge is-highlight">{{ paper.highlight }}</span>{% endif %}
-          {% for b in paper.extra_badges %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span>{% endfor %}
-        </div>
-
-        {% if paper.team %}
-        <p class="paper-authors">{{ paper.team.before }} <button class="team-link" type="button" data-open="team-{{ paper.tag }}" aria-haspopup="dialog" aria-label="{{ paper.team.name | escape }}: view {{ paper.team.count }} authors and their contributions"><strong>{{ paper.team.name }}</strong> ({{ paper.team.count }} authors)</button> {{ paper.team.after }}</p>
-        <dialog class="paper-dialog team-dialog" id="team-{{ paper.tag }}" aria-label="Members of {{ paper.team.name }}">
-          <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
-          <h4 class="team-title">Members of the {{ paper.team.name }} <span>(alphabetical order)</span></h4>
-          <ul class="team-list">
-            {% for g in paper.team.groups %}<li><span class="team-role">{{ g.role }}:</span> {{ g.members }}</li>
-            {% endfor %}
-          </ul>
-          <p class="team-legend">{{ paper.team.legend }}</p>
-        </dialog>
-        {% else %}
-        {% assign displayed_authors = paper.authors %}
-        {% if paper.author_role %}
-          {% capture own_author %}<span class='me'>Hyosoon Jang</span>{% if paper.authors contains "Hyosoon Jang</span><sup>&Dagger;</sup>" %}<sup>&Dagger;</sup>{% endif %}{% endcapture %}
-          {% capture labeled_author %}{{ own_author }} ({{ paper.author_role | escape }}){% endcapture %}
-          {% assign displayed_authors = paper.authors | replace: own_author, labeled_author %}
-        {% endif %}
-        <p class="paper-authors">{{ displayed_authors }}</p>
-        {% endif %}
-        {% if paper.venue %}<p class="paper-venue">{{ paper.venue }}</p>{% endif %}
-        {% if paper.note %}<p class="paper-note">{{ paper.note }}</p>{% endif %}
-
-        {% if paper.links or paper.results %}
-        <div class="paper-links">
-          {% for link in paper.links %}
-            {% if link.url contains '://' %}
-              <a class="btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
-            {% else %}
-              <a class="btn" href="{{ link.url | relative_url }}" target="_blank" rel="noopener">{{ link.label }}</a>
-            {% endif %}
-          {% endfor %}
-          {% if paper.results %}
-          <button class="btn" type="button" data-open="results-{{ paper.tag }}">Results</button>
+    {% capture paper_years %}{% for paper in papers %}{{ paper.year | default: '0' }}|{% endfor %}{% endcapture %}
+    {% assign archive_years = paper_years | split: '|' | uniq | sort | reverse %}
+    {% for year in archive_years %}
+    <section class="archive-group" aria-labelledby="pub-year-{{ year | escape }}">
+      <h3 class="archive-year" id="pub-year-{{ year | escape }}">{% if year == '0' %}Undated{% else %}{{ year }}{% endif %}</h3>
+      <div class="year-papers">
+      {% for paper in papers %}
+      {% assign paper_year = paper.year | default: '0' | append: '' %}
+      {% if paper_year != year %}{% continue %}{% endif %}
+        <article class="paper{% unless paper.image %} no-thumb{% endunless %}"{% if paper.tag %} id="{{ paper.tag }}"{% endif %}>
+          <h4 class="paper-title">{{ paper.title }}</h4>
+          <div class="paper-meta">
+            <span class="badge{% if paper.venue_short contains 'Workshop' %} is-workshop{% elsif paper.venue_kind %} is-{{ paper.venue_kind | escape }}{% endif %}">
+              {{ paper.venue_short }}{% if paper.year %} {{ paper.year }}{% endif %}
+            </span>
+            {% if paper.highlight %}<span class="badge is-highlight">{{ paper.highlight }}</span>{% endif %}
+            {% for b in paper.extra_badges %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span>{% endfor %}
+            {% if paper.tag %}<span class="badge-tag">{{ paper.tag }}</span>{% endif %}
+          </div>
+          {% if paper.image %}
+          {% assign figure_url = paper.image | relative_url | append: '?v=' | append: art_version %}
+          <a class="paper-thumb" href="{{ figure_url }}" aria-label="View figure for {{ paper.title | strip_html | escape }}">
+            <img src="{{ figure_url }}" alt="{{ paper.image_alt | default: paper.title | strip_html | escape }}"
+                 loading="lazy" decoding="async">
+            <svg class="zoom-mark" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4.5 4.5M4.5 7h5M7 4.5v5"/>
+            </svg>
+          </a>
           {% endif %}
-        </div>
-        {% endif %}
-        {% if paper.results %}
-        <dialog class="paper-dialog" id="results-{{ paper.tag }}" aria-label="Results for {{ paper.title | strip_html | escape }}">
-          <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
-          <img src="{{ paper.results.figure | relative_url }}?v={{ art_version }}" alt="{{ paper.results.caption | escape }}" loading="lazy">
-          <p class="figure-caption">{{ paper.results.caption | escape }}</p>
-        </dialog>
-        {% endif %}
+
+          <div class="paper-body">
+            {% if paper.team %}
+            <p class="paper-authors">{{ paper.team.before }} <button class="team-link" type="button" data-open="team-{{ paper.tag }}" aria-haspopup="dialog" aria-label="{{ paper.team.name | escape }}: view {{ paper.team.count }} authors and their contributions"><strong>{{ paper.team.name }}</strong> ({{ paper.team.count }}&nbsp;authors)</button> {{ paper.team.after }}</p>
+            <dialog class="paper-dialog team-dialog" id="team-{{ paper.tag }}" aria-label="Members of {{ paper.team.name }}">
+              <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+              <h4 class="team-title">Members of the {{ paper.team.name }} <span>(alphabetical order)</span></h4>
+              <ul class="team-list">
+                {% for g in paper.team.groups %}<li><span class="team-role">{{ g.role }}:</span> {{ g.members }}</li>
+                {% endfor %}
+              </ul>
+              <p class="team-legend">{{ paper.team.legend }}</p>
+            </dialog>
+            {% else %}
+            {% assign displayed_authors = paper.authors %}
+            {% if paper.author_role %}
+              {% capture own_author %}<span class='me'>Hyosoon Jang</span>{% if paper.authors contains "Hyosoon Jang</span><sup>&Dagger;</sup>" %}<sup>&Dagger;</sup>{% endif %}{% endcapture %}
+              {% capture labeled_author %}{{ own_author }} ({{ paper.author_role | escape }}){% endcapture %}
+              {% assign displayed_authors = paper.authors | replace: own_author, labeled_author %}
+            {% endif %}
+            <p class="paper-authors">{{ displayed_authors }}</p>
+            {% endif %}
+            {% if paper.venue %}<p class="paper-venue">{{ paper.venue }}</p>{% endif %}
+            {% if paper.note %}<p class="paper-note">{{ paper.note }}</p>{% endif %}
+
+            {% if paper.links or paper.results %}
+            <div class="paper-links">
+              {% for link in paper.links %}
+                {% if link.url contains '://' %}
+                  <a class="btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+                {% else %}
+                  <a class="btn" href="{{ link.url | relative_url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+                {% endif %}
+              {% endfor %}
+              {% if paper.results %}
+              <button class="btn" type="button" data-open="results-{{ paper.tag }}">Results</button>
+              {% endif %}
+            </div>
+            {% endif %}
+            {% if paper.results %}
+            <dialog class="paper-dialog" id="results-{{ paper.tag }}" aria-label="Results for {{ paper.title | strip_html | escape }}">
+              <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+              <img src="{{ paper.results.figure | relative_url }}?v={{ art_version }}" alt="{{ paper.results.caption | escape }}" loading="lazy">
+              <p class="figure-caption">{{ paper.results.caption | escape }}</p>
+            </dialog>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
       </div>
-    </article>
+    </section>
     {% endfor %}
   </div>
   <dialog id="paper-figure" class="paper-dialog thumbnail-dialog" aria-labelledby="paper-figure-title">
