@@ -365,8 +365,10 @@ p:last-child { margin-bottom: 0; }
 .art-credits p { max-width: 65ch; margin: 8px 0; }
 
 /* ---------- Drug Design Engine ------------------------------------------ */
-.research-spread { background: var(--plate); }
-.dde { padding-block: 26px 30px; }
+.dde {
+  background: var(--plate);
+  padding-block: 26px 30px;
+}
 .pipeline-heading {
   margin: 0 0 18px;
   text-align: center;
@@ -572,7 +574,7 @@ a.paper-thumb { position: relative; display: block; cursor: zoom-in; }
   .about-intro .section-title { font-size: 16px; margin-bottom: 5px; }
   .prose { max-width: 65ch; font-size: 15px; }
   .prose .research-goal { margin-bottom: 8px; font-size: 22px; }
-  .dde { padding-block: 21px 13px; }
+  .dde { padding: 21px 12px 13px; }
   .pipeline-heading { margin-bottom: 9px; font-size: 23px; }
 
   .pipeline { display: grid; grid-template-columns: minmax(0, 1fr); }

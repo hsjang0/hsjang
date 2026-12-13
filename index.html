@@ -36,8 +36,8 @@ title: Home
 {% assign art_version = site.time | date: '%Y%m%d%H%M%S' %}
 {% assign rs = site.data.research %}
 {% if rs.stages %}
-<section class="research-spread" aria-labelledby="dde-heading">
-  <div class="wrap dde">
+<section class="wrap research-spread" aria-labelledby="dde-heading">
+  <div class="dde">
     <h2 class="pipeline-heading" id="dde-heading">Drug Design Engine (DDE)</h2>
     <ol class="pipeline">
       {% for st in rs.stages %}
