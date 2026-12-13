@@ -11,30 +11,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Fine Grid Sans";
-  src: url("../../assets/fonts/fine-grid-sans-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Fine Grid Sans";
-  src: url("../../assets/fonts/fine-grid-sans-medium.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Fine Grid Sans";
-  src: url("../../assets/fonts/fine-grid-sans-semibold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
 /* ---------- Design tokens ------------------------------------------------ */
 /* A neutral sheet lets the color in each scientific illustration carry. */
 :root {
@@ -56,7 +32,6 @@
   --plate: #f2f6f4;
   --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --font-display: "Fine Grid Sans", var(--font-body);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -100,6 +75,7 @@ body {
 }
 
 img { max-width: 100%; display: block; }
+button { font-family: inherit; }
 
 a {
   color: var(--accent-text);
@@ -110,7 +86,6 @@ a {
 a:hover { text-decoration: underline; }
 
 h1, h2, h3 { line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -.018em; }
-.hero h1, .section-title, .pipeline-heading, .stage-name { font-family: var(--font-display); }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
