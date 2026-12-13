@@ -482,9 +482,20 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   white-space: nowrap;
 }
 
+.art-credits { margin-top: 16px; color: var(--text-muted); font-size: 13px; }
+.art-credits summary { width: fit-content; cursor: pointer; }
+.art-credits p { max-width: 65ch; margin: 8px 0; }
+
 /* ---------- Research pipeline ------------------------------------------- */
-/* Open columns keep the roadmap part of the page's reading flow. */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../../assets/fonts/pixelify-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 .dde {
+  --dde-display: "Pixelify Sans", var(--font);
   --dde-surface: #f8faff;
   --dde-border: #d6e0ee;
   --dde-rule: #e1e8f4;
@@ -522,7 +533,6 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   --dde-rule: color-mix(in srgb, var(--bg) 90%, var(--text-muted));
 }
 .stage.is-active {
-  --art-hue: 30deg;
   --dde-surface: #faf8ff;
   --dde-border: #ded6ef;
   --dde-rule: #e8e2f3;
@@ -535,7 +545,6 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   --dde-accent: #c6adff;
 }
 .stage-theme-teal {
-  --art-hue: -35deg;
   --dde-surface: #f4fbfa;
   --dde-border: #cce5df;
   --dde-rule: #dceee9;
@@ -549,30 +558,24 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
 }
 .stage-name {
   min-height: 2.2em;
-  text-align: center;
-  font-size: 15px;
+  font-family: var(--dde-display);
+  font-size: clamp(17px, 2vw, 19px);
   font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -.025em;
+  text-align: center;
   color: var(--text);
 }
 .stage-art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 60px;
+  display: grid;
+  place-items: center;
+  height: 78px;
 }
 .stage-art img {
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: contain;
-  filter: saturate(4.5) hue-rotate(var(--art-hue, 0deg));
 }
-.stage.is-explore .stage-art img { filter: saturate(1.4); opacity: .9; }
-.stage.is-planned .stage-art img { filter: saturate(.5); opacity: .8; }
-:root[data-theme="dark"] .stage-art img { filter: saturate(4.5) hue-rotate(var(--art-hue, 0deg)) brightness(1.3); }
-:root[data-theme="dark"] .stage.is-explore .stage-art img { filter: saturate(1.4) brightness(1.3); }
-:root[data-theme="dark"] .stage.is-planned .stage-art img { filter: saturate(.5) brightness(1.2); }
 .stage-status {
   padding: 3px 0 7px;
   border-bottom: 1px solid var(--dde-rule);
@@ -700,13 +703,27 @@ button.stage-badge:hover, a.stage-badge:hover {
   cursor: pointer;
 }
 .sota-close:hover { color: var(--text); }
-.pipeline-note {
-  margin: 11px 0 0;
-  text-align: center;
-  font-size: 12px;
-  color: var(--text-muted);
+.pipeline-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 16px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 }
-.pipeline-note span { display: inline-block; }
+.pipeline-heading h3 {
+  margin: 0;
+  font-family: var(--dde-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.pipeline-heading span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
 
 /* ---------- Footer ------------------------------------------------------- */
 .footer {

@@ -20,6 +20,7 @@ updated: "Oct 9, 2026"
 stages:
   - name: "Target|Discovery"
     image: "/assets/research/stages/target-v2.png"
+    image_alt: "A magnifying glass picks out a candidate target in a protein interaction network."
     status: explore
     papers:
       - { tag: "P7", label: "Confident reasoning" }
@@ -27,6 +28,7 @@ stages:
 
   - name: "Structure|Prediction"
     image: "/assets/research/stages/structure-v3.png"
+    image_alt: "A short sequence of residues leads to the folded ribbon structure of ubiquitin."
     status: sota
     sota_paper: "P10"
     sota_figure: "/assets/research/soupfold_results.png"
@@ -38,10 +40,12 @@ stages:
 
   - name: "Binding|Affinity"
     image: "/assets/research/stages/affinity-v2.png"
+    image_alt: "A ligand in a binding pocket sits beside a schematic saturation binding curve."
     status: planned
 
   - name: "Design &|Optimization"
     image: "/assets/research/stages/design-v2.png"
+    image_alt: "Two analogues share an aromatic scaffold. An added bond closes a side-chain ring."
     status: active
     papers:
       - { tag: "P6", label: "Diversified generation", venue: "Preprint&nbsp;2025" }
@@ -52,6 +56,7 @@ stages:
   - name: "ADME &|Toxicity"
     theme: teal
     image: "/assets/research/stages/admet-v2.png"
+    image_alt: "An oral dose is followed through liver metabolism and renal excretion."
     status: sota
     sota_paper: "P8"
     sota_figure: "/assets/research/admet_results.png"

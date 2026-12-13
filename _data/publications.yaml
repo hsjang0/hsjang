@@ -21,6 +21,7 @@
 #                      legend}; replaces the author line with a sentence whose
 #                      team name opens the member list in a popup
 #   image            : thumbnail path
+#   image_alt        : the concept illustrated in the thumbnail
 #   links            : list of {label, url}; internal paths are prefixed with baseurl
 #   selected         : "y" to show on the home page
 papers:
@@ -49,6 +50,7 @@ papers:
       - { label: "256 × B200 GPUs", kind: "compute" }
     selected: y
     image: "/assets/publications/kfold_complex.png"
+    image_alt: "Two unbound protein chains change conformation as they assemble into a complex."
     links:
       - label: "Paper"
         url: "https://www.biorxiv.org/content/10.64898/2026.10.26.760299v1"
@@ -67,6 +69,7 @@ papers:
       - { label: "Preliminary: NeurIPS 2026 W", kind: "workshop" }
     selected: y
     image: "/assets/publications/soupfold.png"
+    image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."
     links:
       - label: "Paper"
         url: "/assets/publications/soupfold.pdf"
@@ -87,6 +90,7 @@ papers:
       - { label: "64 × B200 GPUs", kind: "compute" }
     selected: y
     image: "/assets/publications/kfold_struct_rep.png"
+    image_alt: "Sequence, backbone and local full-atom views of each residue lead to a shared representation for predicting binding sites and changes in solvent exposure."
     links:
       - label: "Paper"
         url: "/assets/publications/kfold_struct_rep.pdf"
@@ -108,6 +112,7 @@ papers:
     year: "2026"
     selected: y
     image: "/assets/publications/Boltz_as_FM.png"
+    image_alt: "A protein–ligand complex illustrates co-folding supervision. Learned ligand features transfer to solubility prediction and molecular generation."
     links:
       - label: "Paper"
         url: "/assets/publications/Boltz_as_FM.pdf"
@@ -125,6 +130,7 @@ papers:
     year: "2025"
     selected: y
     image: "/assets/publications/Confidence_Self_Training_of_LLMs.png"
+    image_alt: "Both reasoning paths claim the answer is 12. Only the preferred path, which correctly adds 6 and 6, returns to the language model for self-training."
     links:
       - label: "Paper"
         url: "https://aclanthology.org/2025.findings-emnlp.806/"
@@ -141,6 +147,7 @@ papers:
     year: "2025"
     selected: y
     image: "/assets/publications/LLMs_for_Diverse_Molecule_Discovery__Copy_.png"
+    image_alt: "A language model reads its previously generated molecules as context and generates a new molecule with a different scaffold."
     links:
       - label: "Paper"
         url: "/assets/publications/LLMs_for_Diverse_Molecule_Discovery__Copy_.pdf"
@@ -156,6 +163,7 @@ papers:
     year: "2024"
     selected: y
     image: "/assets/publications/pbp.png"
+    image_alt: "Starting at a rewarded terminal state, backward flow concentrates on construction paths observed during training."
     links:
       - label: "Paper"
         url: "/assets/publications/pbp.pdf"
@@ -172,6 +180,7 @@ papers:
     highlight: "Oral · 85/7,262 (1.16%)"
     selected: y
     image: "/assets/publications/LED_GFlowNet-13.png"
+    image_alt: "As an object is assembled, the model learns how much each step contributes to its final energy."
     links:
       - label: "Paper"
         url: "/assets/publications/LED_GFlowNet-13.pdf"
@@ -187,6 +196,7 @@ papers:
     year: "2023"
     selected: y
     image: "/assets/publications/23_DPMSNC.png"
+    image_alt: "Two copies of the same graph show noisy labels becoming joint predictions. The outlined labels are observed and stay fixed."
     links:
       - label: "Paper"
         url: "/assets/publications/23_DPMSNC.pdf"
@@ -202,6 +212,7 @@ papers:
     year: "2024"
     selected: y
     image: "/assets/publications/jcamd.png"
+    image_alt: "A search for a molecular scaffold follows a regularized path through a populated region of chemical latent space."
     links:
       - label: "Paper"
         url: "https://doi.org/10.1007/s10822-024-00571-3"
@@ -215,6 +226,7 @@ papers:
     year: "2023"
     selected: y
     image: "/assets/publications/aso.png"
+    image_alt: "A random forest combines blood inflammatory markers to predict disease-free survival after colorectal cancer surgery. Its test-set C-index was 0.727."
     links:
       - label: "Paper"
         url: "https://doi.org/10.1245/s10434-023-14136-5"

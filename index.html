@@ -63,16 +63,21 @@ title: Home
     </p>
   </div>
 
+  {% assign art_version = site.time | date: '%Y%m%d%H%M%S' %}
   {% assign rs = site.data.research %}
   {% if rs.stages %}
   <div class="dde" role="group" aria-labelledby="dde-heading">
+    <div class="pipeline-heading">
+      <h3 id="dde-heading">Drug Design Engine (DDE)</h3>
+      <span>SOTA as of {{ rs.updated }}</span>
+    </div>
     <ol class="pipeline">
       {% for st in rs.stages %}
       {% assign stage_number = forloop.index %}
       <li class="stage is-{{ st.status }}{% if st.theme %} stage-theme-{{ st.theme | escape }}{% endif %}">
         <div class="stage-name">{{ st.name | replace: '&', '&amp;' | replace: '|', '<br>' }}</div>
-        <div class="stage-art" aria-hidden="true">
-          <img src="{{ st.image | relative_url }}" alt="" width="320" height="180" decoding="async">
+        <div class="stage-art">
+          <img src="{{ st.image | relative_url }}?v={{ art_version }}" alt="{{ st.image_alt | escape }}" width="320" height="180" decoding="async">
         </div>
         <div class="stage-status">{% case st.status %}{% when 'sota' %}Active{% when 'active' %}Active{% when 'explore' %}Exploring{% else %}Planned{% endcase %}</div>
         {% if st.status == 'sota' and st.sota_figure %}
@@ -103,7 +108,6 @@ title: Home
       </li>
       {% endfor %}
     </ol>
-    <p class="pipeline-note" id="dde-heading">Drug Design Engine (DDE) <span>(SOTA as of {{ rs.updated }})</span></p>
   </div>
   {% endif %}
 </section>
@@ -119,7 +123,7 @@ title: Home
     <article class="paper{% unless paper.image %} no-thumb{% endunless %}"{% if paper.tag %} id="{{ paper.tag }}"{% endif %}>
       {% if paper.image %}
       <div class="paper-thumb">
-        <img src="{{ paper.image | relative_url }}" alt="{{ paper.title | strip_html | escape }}"
+        <img src="{{ paper.image | relative_url }}?v={{ art_version }}" alt="{{ paper.image_alt | default: paper.title | strip_html | escape }}"
              loading="lazy" decoding="async">
       </div>
       {% endif %}
@@ -173,6 +177,11 @@ title: Home
     </article>
     {% endfor %}
   </div>
+  <details class="art-credits">
+    <summary>Figure credits</summary>
+    <p>Protein ribbons are adapted from <a href="https://doi.org/10.64898/2026.10.26.760299">Bae et al., Fig. 1 (K-Fold)</a> and <a href="https://arxiv.org/abs/2605.22133">Kim, Jang et al., Fig. 2 (TriProRep)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The panels were rearranged, and the TriProRep residue maps were recolored.</p>
+    <p>The ubiquitin and carbonic anhydrase II illustrations use structures <a href="https://www.rcsb.org/structure/1UBQ">1UBQ</a> and <a href="https://www.rcsb.org/structure/3HS4">3HS4</a> from the Protein Data Bank.</p>
+  </details>
 </section>
 
 <!-- ========== STRUCTURED DATA ========== -->
