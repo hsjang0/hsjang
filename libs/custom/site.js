@@ -43,7 +43,30 @@
   }
 
   /* --- figure popups -------------------------------------------------- */
+  function initFigureViewer() {
+    var dialog = document.getElementById('paper-figure');
+    if (!dialog || !dialog.showModal) return;
+
+    document.querySelectorAll('a.paper-thumb').forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var preview = link.querySelector('img');
+        var image = new Image();
+        image.alt = preview.alt;
+        image.src = preview.currentSrc || preview.src;
+        dialog.querySelector('.expanded-art').replaceChildren(image);
+        dialog.querySelector('h3').textContent = link.closest('article').querySelector('.paper-title').textContent;
+        // Establish the native return target on browsers that leave touch links unfocused.
+        link.focus({ preventScroll: true });
+        dialog.showModal();
+      });
+    });
+  }
+
   function initDialogs() {
+    initFigureViewer();
     document.addEventListener('click', function (e) {
       var opener = e.target.closest('[data-open]');
       if (opener) {
@@ -53,8 +76,11 @@
       }
       var dialog = e.target.closest('dialog');
       if (e.target.closest('[data-close]') && dialog) { dialog.close(); return; }
-      // a click on the backdrop lands on the dialog element itself
-      if (e.target.tagName === 'DIALOG') { e.target.close(); }
+      if (e.target.tagName === 'DIALOG') {
+        var bounds = dialog.getBoundingClientRect();
+        if (e.clientX < bounds.left || e.clientX > bounds.right ||
+            e.clientY < bounds.top || e.clientY > bounds.bottom) dialog.close();
+      }
     });
   }
 

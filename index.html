@@ -53,40 +53,29 @@ title: Home
         <div class="stage-art">
           <img src="{{ st.image | relative_url }}?v={{ art_version }}" alt="{{ st.image_alt | escape }}" width="320" height="180" decoding="async">
         </div>
-        <div class="stage-name">{{ st.name | replace: '&', '&amp;' | replace: '|', '<br>' }}</div>
+        <div class="stage-name">{{ st.name | replace: '&', '&amp;' | replace: '|', ' <br>' }}</div>
         <div class="stage-status">{% case st.status %}{% when 'active' %}Active{% when 'explore' %}Exploring{% else %}Planned{% endcase %}</div>
+        {% if st.papers and st.papers.size > 0 %}
+        <ul class="stage-papers">
+          {% for p in st.papers %}
+          <li>
+            {% if p.tag %}
+            {% assign pub = site.data.publications.papers | where: "tag", p.tag | first %}
+            {% if p.venue %}{% assign v = p.venue %}{% else %}{% capture v %}{{ pub.venue_short }}{% if pub.year %}&nbsp;{{ pub.year }}{% endif %}{% endcapture %}{% endif %}
+            <span class="stage-title"><a href="#{{ p.tag }}">{{ p.label }}</a></span>
+            {% assign venue_lines = v | strip | split: '<br>' %}
+            <span class="stage-tag">
+              <span class="stage-meta"><span>{{ venue_lines | first }}</span>{% if pub.highlight contains 'Oral' %}<span class="stage-badge stage-oral">Oral</span>{% endif %}</span>
+              {% for venue_line in venue_lines offset:1 %}<span class="stage-venue-detail">{{ venue_line }}</span>{% endfor %}
+            </span>
+            {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
       </li>
       {% endfor %}
     </ol>
-
-    <details class="research-index">
-      <summary>Papers by stage</summary>
-      <div class="research-columns">
-        {% for st in rs.stages %}
-        {% if st.papers and st.papers.size > 0 %}
-        <div class="research-group">
-          <h4>{{ st.name | replace: '|', ' ' | escape }}</h4>
-          <ul class="stage-papers">
-            {% for p in st.papers %}
-            <li>
-              {% if p.tag %}
-              {% assign pub = site.data.publications.papers | where: "tag", p.tag | first %}
-              {% if p.venue %}{% assign v = p.venue %}{% else %}{% capture v %}{{ pub.venue_short }}{% if pub.year %}&nbsp;{{ pub.year }}{% endif %}{% endcapture %}{% endif %}
-              <span class="stage-title"><a href="#{{ p.tag }}">{{ p.label }}</a></span>
-              {% assign venue_lines = v | strip | split: '<br>' %}
-              <span class="stage-tag">
-                <span class="stage-meta"><span>{{ venue_lines | first }}</span>{% if pub.highlight contains 'Oral' %}<span class="stage-badge stage-oral">Oral</span>{% endif %}</span>
-                {% for venue_line in venue_lines offset:1 %}<span class="stage-venue-detail">{{ venue_line }}</span>{% endfor %}
-              </span>
-              {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
-            </li>
-            {% endfor %}
-          </ul>
-        </div>
-        {% endif %}
-        {% endfor %}
-      </div>
-    </details>
   </div>
   {% endif %}
 </section>
@@ -103,10 +92,14 @@ title: Home
     {% for paper in papers %}
     <article class="paper{% unless paper.image %} no-thumb{% endunless %}"{% if paper.tag %} id="{{ paper.tag }}"{% endif %}>
       {% if paper.image %}
-      <div class="paper-thumb">
-        <img src="{{ paper.image | relative_url }}?v={{ art_version }}" alt="{{ paper.image_alt | default: paper.title | strip_html | escape }}"
+      {% assign figure_url = paper.image | relative_url | append: '?v=' | append: art_version %}
+      <a class="paper-thumb" href="{{ figure_url }}" aria-label="View figure for {{ paper.title | strip_html | escape }}">
+        <img src="{{ figure_url }}" alt="{{ paper.image_alt | default: paper.title | strip_html | escape }}"
              loading="lazy" decoding="async">
-      </div>
+        <svg class="zoom-mark" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+          <circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4.5 4.5M4.5 7h5M7 4.5v5"/>
+        </svg>
+      </a>
       {% endif %}
 
       <h3 class="paper-title">{{ paper.title }}</h3>
@@ -168,6 +161,11 @@ title: Home
     </article>
     {% endfor %}
   </div>
+  <dialog id="paper-figure" class="paper-dialog thumbnail-dialog" aria-labelledby="paper-figure-title">
+    <button class="dialog-close" type="button" data-close aria-label="Close figure">&times;</button>
+    <h3 id="paper-figure-title"></h3>
+    <div class="expanded-art"></div>
+  </dialog>
   <details class="art-credits">
     <summary>Figure credits</summary>
     <p>Protein ribbons are adapted from <a href="https://doi.org/10.64898/2026.10.26.760299">Bae et al., Fig. 1 (K-Fold)</a> and <a href="https://arxiv.org/abs/2605.22133">Kim, Jang et al., Fig. 2 (TriProRep)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The panels were rearranged, and the TriProRep residue maps were recolored.</p>
