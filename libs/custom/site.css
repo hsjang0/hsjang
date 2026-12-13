@@ -447,6 +447,7 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   color: var(--text-muted);
   transition: color .15s ease, border-color .15s ease, background-color .15s ease;
 }
+button.btn { font-family: inherit; cursor: pointer; }
 .btn:hover {
   color: var(--accent-text);
   border-color: var(--accent);
@@ -513,14 +514,18 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   --dde-accent: #a3c1ff;
 }
 .pipeline {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  --stage-width: calc((100% - 24px) / 5);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .stage {
+  flex: 0 0 var(--stage-width);
+  text-align: center;
   min-width: 0;
   padding: 8px 7px 9px;
   border: 0;
@@ -544,13 +549,13 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   --dde-rule: #382c49;
   --dde-accent: #c6adff;
 }
-.stage-theme-teal {
+.stage.stage-theme-teal {
   --dde-surface: #f4fbfa;
   --dde-border: #cce5df;
   --dde-rule: #dceee9;
   --dde-accent: #247f73;
 }
-:root[data-theme="dark"] .stage-theme-teal {
+:root[data-theme="dark"] .stage.stage-theme-teal {
   --dde-surface: #14231f;
   --dde-border: #2c5147;
   --dde-rule: #243f38;
@@ -586,7 +591,6 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   text-transform: uppercase;
   color: var(--dde-muted);
 }
-.stage.is-sota .stage-status,
 .stage.is-active .stage-status { color: var(--dde-accent); }
 .stage-papers {
   display: flex;
@@ -608,6 +612,7 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
 .stage-tag { color: var(--dde-muted); }
 .stage-meta {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 3px;
@@ -630,14 +635,6 @@ a.ref:hover { text-decoration: none; filter: brightness(.94); }
   vertical-align: 1px;
   white-space: nowrap;
 }
-button.stage-badge { position: relative; cursor: pointer; }
-/* Give the compact badge a comfortable pointer target without moving the text. */
-button.stage-badge::after { content: ""; position: absolute; inset: -6px -2px; }
-button.stage-badge:hover, a.stage-badge:hover {
-  background: color-mix(in srgb, var(--dde-accent) 10%, var(--dde-surface));
-  border-color: var(--dde-accent);
-  text-decoration: none;
-}
 .dde :focus-visible { outline-color: var(--dde-accent); }
 .stage-badge.stage-oral {
   background: var(--badge-oral-bg);
@@ -646,8 +643,8 @@ button.stage-badge:hover, a.stage-badge:hover {
 }
 .dde ::selection { background: #dce5ee; color: #203449; }
 
-/* The figure behind a SOTA claim, opened from its pill. */
-.sota-dialog {
+/* Paper figures and contributor lists. */
+.paper-dialog {
   width: min(820px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
   padding: 28px 22px 20px;
@@ -657,10 +654,10 @@ button.stage-badge:hover, a.stage-badge:hover {
   color: var(--text);
   box-shadow: var(--shadow-lg);
 }
-.sota-dialog::backdrop { background: rgba(20, 20, 30, .45); }
+.paper-dialog::backdrop { background: rgba(20, 20, 30, .45); }
 /* Wide and tall figures both fit: width caps at the dialog, height at 62vh. */
-.sota-dialog img { display: block; width: auto; max-width: 100%; height: auto; max-height: 62vh; margin: 0 auto; border-radius: var(--radius-sm); background: #fff; }
-.sota-caption { margin: 14px 0 14px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.paper-dialog img { display: block; width: auto; max-width: 100%; height: auto; max-height: 62vh; margin: 0 auto; border-radius: var(--radius-sm); background: #fff; }
+.figure-caption { margin: 14px 0 14px; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
 .paper-authors strong,
 .paper-note strong { font-weight: 600; color: var(--text); }
 
@@ -689,7 +686,7 @@ button.stage-badge:hover, a.stage-badge:hover {
 .team-list sup, .team-legend sup { font-size: .7em; }
 .team-legend { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-faint); }
 
-.sota-close {
+.dialog-close {
   position: absolute;
   top: 6px;
   right: 8px;
@@ -702,27 +699,16 @@ button.stage-badge:hover, a.stage-badge:hover {
   line-height: 1;
   cursor: pointer;
 }
-.sota-close:hover { color: var(--text); }
+.dialog-close:hover { color: var(--text); }
 .pipeline-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 3px 16px;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
-}
-.pipeline-heading h3 {
-  margin: 0;
+  text-align: center;
   font-family: var(--dde-display);
   font-size: 24px;
   font-weight: 500;
   line-height: 1.15;
-}
-.pipeline-heading span {
-  color: var(--text-muted);
-  font-size: 12px;
 }
 
 /* ---------- Footer ------------------------------------------------------- */
@@ -783,13 +769,13 @@ button.stage-badge:hover, a.stage-badge:hover {
 }
 
 @media (max-width: 740px) {
-  .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pipeline { --stage-width: calc((100% - 12px) / 3); }
 }
 @media (max-width: 480px) {
-  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline { --stage-width: calc((100% - 6px) / 2); }
 }
 @media (max-width: 360px) {
-  .pipeline { grid-template-columns: 1fr; }
+  .pipeline { --stage-width: 100%; }
 }
 
 @media print {

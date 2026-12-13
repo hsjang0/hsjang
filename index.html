@@ -67,26 +67,15 @@ title: Home
   {% assign rs = site.data.research %}
   {% if rs.stages %}
   <div class="dde" role="group" aria-labelledby="dde-heading">
-    <div class="pipeline-heading">
-      <h3 id="dde-heading">Drug Design Engine (DDE)</h3>
-      <span>SOTA as of {{ rs.updated }}</span>
-    </div>
+    <h3 class="pipeline-heading" id="dde-heading">Drug Design Engine (DDE)</h3>
     <ol class="pipeline">
       {% for st in rs.stages %}
-      {% assign stage_number = forloop.index %}
       <li class="stage is-{{ st.status }}{% if st.theme %} stage-theme-{{ st.theme | escape }}{% endif %}">
         <div class="stage-name">{{ st.name | replace: '&', '&amp;' | replace: '|', '<br>' }}</div>
         <div class="stage-art">
           <img src="{{ st.image | relative_url }}?v={{ art_version }}" alt="{{ st.image_alt | escape }}" width="320" height="180" decoding="async">
         </div>
-        <div class="stage-status">{% case st.status %}{% when 'sota' %}Active{% when 'active' %}Active{% when 'explore' %}Exploring{% else %}Planned{% endcase %}</div>
-        {% if st.status == 'sota' and st.sota_figure %}
-        <dialog class="sota-dialog" id="sota-{{ forloop.index }}" aria-label="{{ st.name | replace: '|', ' ' }}: state of the art">
-          <button class="sota-close" type="button" data-close aria-label="Close">&times;</button>
-          <img src="{{ st.sota_figure | relative_url }}" alt="{{ st.sota_caption }}" loading="lazy">
-          <p class="sota-caption">{{ st.sota_caption }}</p>
-          {% if st.sota_paper %}<a class="btn" href="#{{ st.sota_paper }}" data-close>Go to paper ({{ st.sota_paper }})</a>{% endif %}
-        </dialog>{% endif %}
+        <div class="stage-status">{% case st.status %}{% when 'active' %}Active{% when 'explore' %}Exploring{% else %}Planned{% endcase %}</div>
         {% if st.papers %}
         <ul class="stage-papers">
           {% for p in st.papers %}
@@ -97,7 +86,7 @@ title: Home
             <span class="stage-title"><a href="#{{ p.tag }}">{{ p.label }}</a></span>
             {% assign venue_lines = v | strip | split: '<br>' %}
             <span class="stage-tag">
-              <span class="stage-meta"><span>{{ venue_lines | first }}</span>{% if p.tag == st.sota_paper %}{% if st.sota_figure %}<button class="stage-badge" type="button" data-open="sota-{{ stage_number }}" aria-label="View {{ st.name | replace: '|', ' ' | escape }} SOTA results">SOTA</button>{% else %}<a class="stage-badge" href="#{{ p.tag }}">SOTA</a>{% endif %}{% endif %}{% if pub.highlight contains 'Oral' %}<span class="stage-badge stage-oral">Oral</span>{% endif %}</span>
+              <span class="stage-meta"><span>{{ venue_lines | first }}</span>{% if pub.highlight contains 'Oral' %}<span class="stage-badge stage-oral">Oral</span>{% endif %}</span>
               {% for venue_line in venue_lines offset:1 %}<span class="stage-venue-detail">{{ venue_line }}</span>{% endfor %}
             </span>
             {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
@@ -141,8 +130,8 @@ title: Home
         <h3 class="paper-title">{{ paper.title }}</h3>
         {% if paper.team %}
         <p class="paper-authors">{{ paper.team.before }} <button class="team-link" type="button" data-open="team-{{ paper.tag }}"><strong>{{ paper.team.name }}</strong> (Click to view {{ paper.team.count }} authors and contributions)</button> {{ paper.team.after }}</p>
-        <dialog class="sota-dialog team-dialog" id="team-{{ paper.tag }}" aria-label="Members of {{ paper.team.name }}">
-          <button class="sota-close" type="button" data-close aria-label="Close">&times;</button>
+        <dialog class="paper-dialog team-dialog" id="team-{{ paper.tag }}" aria-label="Members of {{ paper.team.name }}">
+          <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
           <h4 class="team-title">Members of the {{ paper.team.name }} <span>(alphabetical order)</span></h4>
           <ul class="team-list">
             {% for g in paper.team.groups %}<li><span class="team-role">{{ g.role }}:</span> {{ g.members }}</li>
@@ -162,7 +151,7 @@ title: Home
         {% if paper.venue %}<p class="paper-venue">{{ paper.venue }}</p>{% endif %}
         {% if paper.note %}<p class="paper-note">{{ paper.note }}</p>{% endif %}
 
-        {% if paper.links %}
+        {% if paper.links or paper.results %}
         <div class="paper-links">
           {% for link in paper.links %}
             {% if link.url contains '://' %}
@@ -171,7 +160,17 @@ title: Home
               <a class="btn" href="{{ link.url | relative_url }}" target="_blank" rel="noopener">{{ link.label }}</a>
             {% endif %}
           {% endfor %}
+          {% if paper.results %}
+          <button class="btn" type="button" data-open="results-{{ paper.tag }}">Results</button>
+          {% endif %}
         </div>
+        {% endif %}
+        {% if paper.results %}
+        <dialog class="paper-dialog" id="results-{{ paper.tag }}" aria-label="Results for {{ paper.title | strip_html | escape }}">
+          <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+          <img src="{{ paper.results.figure | relative_url }}" alt="{{ paper.results.caption | escape }}" loading="lazy">
+          <p class="figure-caption">{{ paper.results.caption | escape }}</p>
+        </dialog>
         {% endif %}
       </div>
     </article>

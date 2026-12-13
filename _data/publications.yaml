@@ -22,6 +22,7 @@
 #                      team name opens the member list in a popup
 #   image            : thumbnail path
 #   image_alt        : the concept illustrated in the thumbnail
+#   results          : optional figure and caption for the Results button
 #   links            : list of {label, url}; internal paths are prefixed with baseurl
 #   selected         : "y" to show on the home page
 papers:
@@ -70,6 +71,9 @@ papers:
     selected: y
     image: "/assets/publications/soupfold.png"
     image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."
+    results:
+      figure: "/assets/research/soupfold_results.png"
+      caption: "Structure prediction success rates. SoupFold improves every base co-folding model on FoldBench and leads on GPCR and molecular glue complexes."
     links:
       - label: "Paper"
         url: "/assets/publications/soupfold.pdf"
@@ -113,6 +117,9 @@ papers:
     selected: y
     image: "/assets/publications/Boltz_as_FM.png"
     image_alt: "A protein–ligand complex illustrates co-folding supervision. Learned ligand features transfer to solubility prediction and molecular generation."
+    results:
+      figure: "/assets/research/admet_results.png"
+      caption: "Win, draw and loss rates of co-folding model representations against five molecular representation baselines, across absorption, distribution, metabolism, excretion and toxicity tasks."
     links:
       - label: "Paper"
         url: "/assets/publications/Boltz_as_FM.pdf"

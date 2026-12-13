@@ -1,14 +1,9 @@
 # Drug design pipeline shown in the Research section of the home page.
 #
-# status   : sota     Active label, with a paper-level SOTA badge
-#            active   Active label
+# status   : active   Active label
 #            explore  Exploring label
 #            planned  Planned label, no work yet
 # name     : `|` marks the line break, so every label sits on two lines
-# sota_paper: for a sota stage, the tag of the paper that holds it; the
-#            SOTA badge links there
-# sota_figure, sota_caption: optional; when set, the badge opens the figure in
-#            a popup (with a link to the paper) instead of jumping to it
 # image    : illustration for each stage
 # theme    : optional card palette, e.g. teal
 # papers   : entries inside the card; `tag` links to that paper's entry in
@@ -16,7 +11,6 @@
 #            List the most recent work first. The venue line (e.g. NeurIPS
 #            2026) and an Oral mark are read from Publications; set `venue`
 #            here to use a shorter label than the publication badge.
-updated: "Oct 9, 2026"
 stages:
   - name: "Target|Discovery"
     image: "/assets/research/stages/target-v2.png"
@@ -29,10 +23,7 @@ stages:
   - name: "Structure|Prediction"
     image: "/assets/research/stages/structure-v3.png"
     image_alt: "A short sequence of residues leads to the folded ribbon structure of ubiquitin."
-    status: sota
-    sota_paper: "P10"
-    sota_figure: "/assets/research/soupfold_results.png"
-    sota_caption: "Structure prediction success rates. SoupFold improves every base co-folding model on FoldBench and leads on GPCR and molecular glue complexes."
+    status: active
     papers:
       - { tag: "P11", label: "K-Fold", venue: "Preprint&nbsp;2026" }
       - { tag: "P10", label: "Soup of representations", venue: "NeurIPS&nbsp;2026<br>AI4DD Workshop" }
@@ -57,9 +48,6 @@ stages:
     theme: teal
     image: "/assets/research/stages/admet-v2.png"
     image_alt: "An oral dose is followed through liver metabolism and renal excretion."
-    status: sota
-    sota_paper: "P8"
-    sota_figure: "/assets/research/admet_results.png"
-    sota_caption: "Win, draw and loss rates of co-folding model representations against five molecular representation baselines, across absorption, distribution, metabolism, excretion and toxicity tasks."
+    status: active
     papers:
       - { tag: "P8", label: "Generalizable representations" }
