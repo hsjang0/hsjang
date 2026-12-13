@@ -525,7 +525,6 @@ button.btn { font-family: inherit; cursor: pointer; }
 }
 .stage {
   flex: 0 0 var(--stage-width);
-  text-align: center;
   min-width: 0;
   padding: 8px 7px 9px;
   border: 0;
@@ -612,7 +611,6 @@ button.btn { font-family: inherit; cursor: pointer; }
 .stage-tag { color: var(--dde-muted); }
 .stage-meta {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 3px;
