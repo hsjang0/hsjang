@@ -533,7 +533,7 @@ a.paper-thumb { position: relative; display: block; cursor: zoom-in; }
   .hero-role, .hero-adviser { font-size: 15px; }
   .hero-links { font-size: 14px; }
 
-  .stage-art { margin-bottom: 8px; }
+  .stage-art { height: clamp(72px, 7.5vw, 86px); margin-bottom: 8px; }
   .stage-name { font-size: 18px; line-height: 1.18; }
   .stage-papers { gap: 10px; padding-top: 10px; }
   .stage-title { font-size: 14px; }
