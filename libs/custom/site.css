@@ -4,6 +4,14 @@
    ========================================================================= */
 
 @font-face {
+  font-family: "Public Sans";
+  src: url("../../assets/fonts/public-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Fine Grid Sans";
   src: url("../../assets/fonts/fine-grid-sans-regular.woff2") format("woff2");
   font-style: normal;
@@ -46,8 +54,9 @@
   --radius-sm: 1px;
   --measure: 1064px;
   --plate: #f2f6f4;
-  --font: "Fine Grid Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: "Fine Grid Sans", var(--font-body);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -83,7 +92,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
@@ -101,6 +110,7 @@ a {
 a:hover { text-decoration: underline; }
 
 h1, h2, h3 { line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -.018em; }
+.hero h1, .section-title, .pipeline-heading, .stage-name { font-family: var(--font-display); }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
@@ -261,26 +271,10 @@ p:last-child { margin-bottom: 0; }
   --oral-bg: #e8b76a;
   --oral-ink: #362304;
 }
-.papers { display: grid; }
-.archive-group {
+.papers {
   display: grid;
-  grid-template-columns: clamp(60px, 6.5vw, 84px) minmax(0, 1fr);
-  gap: clamp(14px, 2.3vw, 30px);
   border-top: 1px solid var(--border);
 }
-.archive-year {
-  align-self: start;
-  position: sticky;
-  top: 16px;
-  padding-block: 22px;
-  color: var(--text-muted);
-  font-size: 24px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.035em;
-  line-height: 1;
-}
-.year-papers { min-width: 0; }
 .paper {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(160px, 18.5vw, 232px);
@@ -593,8 +587,6 @@ a.paper-thumb { position: relative; display: block; cursor: zoom-in; }
   .stage-name br { display: none; }
   .stage-status { grid-area: status; align-self: baseline; justify-self: end; margin: 0; }
   .stage-papers { grid-area: papers; gap: 6px; margin: 0; padding: 0; border: 0; }
-  .archive-group { display: block; }
-  .archive-year { position: static; padding: 15px 0 0; font-size: 22px; }
   .paper { gap: 7px 18px; grid-template-columns: minmax(0, 1fr) clamp(140px, 27vw, 174px); }
   .paper:first-child { padding-top: 12px; }
   .paper-title { font-size: 18.5px; }

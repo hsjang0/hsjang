@@ -86,14 +86,11 @@ title: Home
     {% capture paper_years %}{% for paper in papers %}{{ paper.year | default: '0' }}|{% endfor %}{% endcapture %}
     {% assign archive_years = paper_years | split: '|' | uniq | sort | reverse %}
     {% for year in archive_years %}
-    <section class="archive-group" aria-labelledby="pub-year-{{ year | escape }}">
-      <h3 class="archive-year" id="pub-year-{{ year | escape }}">{% if year == '0' %}Undated{% else %}{{ year }}{% endif %}</h3>
-      <div class="year-papers">
       {% for paper in papers %}
       {% assign paper_year = paper.year | default: '0' | append: '' %}
       {% if paper_year != year %}{% continue %}{% endif %}
         <article class="paper{% unless paper.image %} no-thumb{% endunless %}"{% if paper.tag %} id="{{ paper.tag }}"{% endif %}>
-          <h4 class="paper-title">{{ paper.title }}</h4>
+          <h3 class="paper-title">{{ paper.title }}</h3>
           <div class="paper-meta">
             <span class="badge{% if paper.venue_short contains 'Workshop' %} is-workshop{% elsif paper.venue_kind %} is-{{ paper.venue_kind | escape }}{% endif %}">
               {{ paper.venue_short }}{% if paper.year %} {{ paper.year }}{% endif %}
@@ -161,8 +158,6 @@ title: Home
           </div>
         </article>
       {% endfor %}
-      </div>
-    </section>
     {% endfor %}
   </div>
   <dialog id="paper-figure" class="paper-dialog thumbnail-dialog" aria-labelledby="paper-figure-title">
