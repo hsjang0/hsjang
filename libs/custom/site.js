@@ -1,4 +1,4 @@
-/* Theme toggle + scroll spy. No dependencies. */
+/* Theme preference and publication dialogs. */
 (function () {
   'use strict';
 
@@ -7,16 +7,18 @@
 
   /* --- theme ------------------------------------------------------------ */
   function stored() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    try {
+      var value = localStorage.getItem(STORAGE_KEY);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch (e) { return null; }
   }
 
   function apply(theme) {
     root.setAttribute('data-theme', theme);
+    var color = document.querySelector('meta[name="theme-color"]');
+    if (color) { color.content = theme === 'dark' ? '#191c1d' : '#ffffff'; }
     var btn = document.querySelector('.theme-toggle');
-    if (btn) {
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      btn.setAttribute('aria-pressed', String(theme === 'dark'));
-    }
+    if (btn) { btn.setAttribute('aria-pressed', String(theme === 'dark')); }
   }
 
   function systemTheme() {
@@ -40,45 +42,6 @@
     });
   }
 
-  /* --- sticky bar shadow ------------------------------------------------ */
-  function initTopbar() {
-    var bar = document.querySelector('.topbar');
-    if (!bar) return;
-    var onScroll = function () { bar.classList.toggle('is-stuck', window.scrollY > 8); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  /* --- scroll spy ------------------------------------------------------- */
-  function initScrollSpy() {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href*="#"]'));
-    if (!links.length || !('IntersectionObserver' in window)) return;
-
-    var byId = {};
-    var sections = [];
-    links.forEach(function (link) {
-      var id = link.getAttribute('href').split('#')[1];
-      var el = id && document.getElementById(id);
-      if (!el) return;
-      byId[id] = link;
-      sections.push(el);
-    });
-
-    var visible = {};
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
-
-      var current = null;
-      for (var i = 0; i < sections.length; i++) {
-        if (visible[sections[i].id]) { current = sections[i].id; break; }
-      }
-      links.forEach(function (link) { link.classList.remove('is-active'); });
-      if (current && byId[current]) { byId[current].classList.add('is-active'); }
-    }, { rootMargin: '-72px 0px -65% 0px', threshold: 0 });
-
-    sections.forEach(function (el) { observer.observe(el); });
-  }
-
   /* --- figure popups -------------------------------------------------- */
   function initDialogs() {
     document.addEventListener('click', function (e) {
@@ -95,7 +58,7 @@
     });
   }
 
-  function init() { initTheme(); initTopbar(); initScrollSpy(); initDialogs(); }
+  function init() { initTheme(); initDialogs(); }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

@@ -13,7 +13,7 @@
   <meta name="author" content="{{ page.author | default: 'Hyosoon Jang (장효순)' }}">
   <meta name="keywords" content="{{ page.keywords | default: 'Hyosoon Jang, 장효순, Machine Learning, Drug Discovery, Protein Structure Prediction, Co-folding, Foundation Models, GFlowNets, Diffusion Models, LLM, KAIST' }}">
   <meta name="robots" content="{{ page.robots | default: 'index, follow' }}">
-  <meta name="theme-color" content="#233e46">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <meta property="og:title" content="{{ info.name }}">
@@ -30,11 +30,13 @@
   <!-- Set the theme before first paint so dark-mode users never see a light flash. -->
   <script>
     (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (!t) { t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      if (t === 'dark') { document.querySelector('meta[name="theme-color"]').content = '#191c1d'; }
     })();
   </script>
 
@@ -55,34 +57,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="topbar-name" href="{{ '/' | relative_url }}" aria-label="{{ info.name | escape }} home">
-        <svg class="home-mark" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
-          <path fill="#81a99d" d="M6 10h3V8h3V6h4v2h-3v2h-3v2H6zM6 13h3v2h4v2h4v2h-5v-2H8v-2H6zM17 7h2v11h-2z"/>
-          <path d="M2 9h4v1h1v4H6v1H2v-1H1v-4h1zM16 2h4v1h1v4h-1v1h-4V7h-1V3h1z"/>
-          <path fill="#e9b76a" d="M16 16h4v1h1v4h-1v1h-4v-1h-1v-4h1z"/>
-        </svg>
-        <span>{{ info.name }}</span>
-      </a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-      </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-      </button>
-    </div>
-  </header>
-
   <main id="main">
     {{ content }}
   </main>
@@ -90,7 +64,20 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>&copy; {{ site.time | date: "%Y" }} {{ info.name }}</span>
-      <span><a href="mailto:{{ info.email }}">{{ info.email }}</a></span>
+      <div class="footer-tools">
+        <a href="mailto:{{ info.email }}">{{ info.email }}</a>
+        <button class="theme-toggle" type="button" aria-label="Dark theme" title="Dark theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </footer>
 </body>

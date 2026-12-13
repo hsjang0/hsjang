@@ -5,62 +5,41 @@ title: Home
 {% assign info = site.data.main_info %}
 
 <!-- ========== HERO ========== -->
-<section class="wrap hero">
+<header class="wrap hero">
+  <div class="hero-identity">
+    <h1>{{ info.name }}</h1>
+    <p class="hero-role">{{ info.title }}<span class="role-separator"> &middot; </span><span class="affiliation">{{ info.affiliation }}</span></p>
+  </div>
   <img class="hero-photo" src="{{ info.profile_pic | relative_url }}"
        alt="{{ info.name }}" width="148" height="148" fetchpriority="high" decoding="async">
-  <div>
-    <h1>{{ info.name }}</h1>
-    <p class="hero-role">{{ info.title }} &middot; {{ info.affiliation }}</p>
-
-    <div class="hero-links">
-      <a class="icon-link" href="mailto:{{ info.email }}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/>
-        </svg>Email
-      </a>
-
-      {% if info.google_scholar %}
-      <a class="icon-link" href="{{ info.google_scholar }}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2 1 8.5l11 6.5 11-6.5L12 2z"/>
-          <path d="M5 12.2V17c0 2 3.1 3.6 7 3.6s7-1.6 7-3.6v-4.8l-7 4.1-7-4.1z"/>
-        </svg>Google Scholar
-      </a>
-      {% endif %}
-
-      {% if info.github %}
-      <a class="icon-link" href="{{ info.github }}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/>
-        </svg>GitHub
-      </a>
-      {% endif %}
-
-      {% if info.linkedin %}
-      <a class="icon-link" href="{{ info.linkedin }}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.19 1.45-2.19 2.96V21h-4V9z"/>
-        </svg>LinkedIn
-      </a>
-      {% endif %}
-    </div>
-  </div>
-</section>
+  <nav class="hero-links" aria-label="Profile links">
+    <a href="#publications">Publications</a>
+    <a href="mailto:{{ info.email }}">Email</a>
+    {% if info.google_scholar %}<a href="{{ info.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}
+    {% if info.github %}<a href="{{ info.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+    {% if info.linkedin %}<a href="{{ info.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+  </nav>
+</header>
 
 <!-- ========== ABOUT ========== -->
 <section class="wrap section" id="about">
-  <h2 class="section-title">About</h2>
-  <div class="prose">
-    <p>
-      I'm Hyosoon Jang, a second-year Ph.D. student advised by
-      <a href="https://sungsoo-ahn.github.io/" target="_blank" rel="noopener">Sungsoo Ahn</a>
-      at KAIST. My goal is to build an in-house state-of-the-art drug design engine
-      (DDE) that anyone can access and use. As cutting-edge models in drug discovery
-      are increasingly kept proprietary or released under restrictive licenses, the
-      gap between industry and open research keeps widening, and I want to help close
-      it. My work spans five stages: target discovery, structure prediction, binding
-      affinity, design and optimization, and ADMET.
-    </p>
+  <div class="about-intro">
+    <h2 class="section-title">About</h2>
+    <div class="prose">
+      <p>
+        I'm Hyosoon Jang, a second-year Ph.D. student advised by
+        <a href="https://sungsoo-ahn.github.io/" target="_blank" rel="noopener">Sungsoo Ahn</a>
+        at KAIST. My goal is to build an in-house state-of-the-art drug design engine
+        (DDE) that anyone can access and use.
+      </p>
+      <p>
+        As cutting-edge models in drug discovery
+        are increasingly kept proprietary or released under restrictive licenses, the
+        gap between industry and open research keeps widening, and I want to help close
+        it. My work spans five stages: target discovery, structure prediction, binding
+        affinity, design and optimization, and ADMET.
+      </p>
+    </div>
   </div>
 
   {% assign art_version = site.time | date: '%Y%m%d%H%M%S' %}
@@ -71,32 +50,43 @@ title: Home
     <ol class="pipeline">
       {% for st in rs.stages %}
       <li class="stage is-{{ st.status }}{% if st.theme %} stage-theme-{{ st.theme | escape }}{% endif %}">
-        <div class="stage-name">{{ st.name | replace: '&', '&amp;' | replace: '|', '<br>' }}</div>
         <div class="stage-art">
           <img src="{{ st.image | relative_url }}?v={{ art_version }}" alt="{{ st.image_alt | escape }}" width="320" height="180" decoding="async">
         </div>
+        <div class="stage-name">{{ st.name | replace: '&', '&amp;' | replace: '|', '<br>' }}</div>
         <div class="stage-status">{% case st.status %}{% when 'active' %}Active{% when 'explore' %}Exploring{% else %}Planned{% endcase %}</div>
-        {% if st.papers %}
-        <ul class="stage-papers">
-          {% for p in st.papers %}
-          <li>
-            {% if p.tag %}
-            {% assign pub = site.data.publications.papers | where: "tag", p.tag | first %}
-            {% if p.venue %}{% assign v = p.venue %}{% else %}{% capture v %}{{ pub.venue_short }}{% if pub.year %}&nbsp;{{ pub.year }}{% endif %}{% endcapture %}{% endif %}
-            <span class="stage-title"><a href="#{{ p.tag }}">{{ p.label }}</a></span>
-            {% assign venue_lines = v | strip | split: '<br>' %}
-            <span class="stage-tag">
-              <span class="stage-meta"><span>{{ venue_lines | first }}</span>{% if pub.highlight contains 'Oral' %}<span class="stage-badge stage-oral">Oral</span>{% endif %}</span>
-              {% for venue_line in venue_lines offset:1 %}<span class="stage-venue-detail">{{ venue_line }}</span>{% endfor %}
-            </span>
-            {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
-          </li>
-          {% endfor %}
-        </ul>
-        {% endif %}
       </li>
       {% endfor %}
     </ol>
+
+    <details class="research-index">
+      <summary>Papers by stage</summary>
+      <div class="research-columns">
+        {% for st in rs.stages %}
+        {% if st.papers and st.papers.size > 0 %}
+        <div class="research-group">
+          <h4>{{ st.name | replace: '|', ' ' | escape }}</h4>
+          <ul class="stage-papers">
+            {% for p in st.papers %}
+            <li>
+              {% if p.tag %}
+              {% assign pub = site.data.publications.papers | where: "tag", p.tag | first %}
+              {% if p.venue %}{% assign v = p.venue %}{% else %}{% capture v %}{{ pub.venue_short }}{% if pub.year %}&nbsp;{{ pub.year }}{% endif %}{% endcapture %}{% endif %}
+              <span class="stage-title"><a href="#{{ p.tag }}">{{ p.label }}</a></span>
+              {% assign venue_lines = v | strip | split: '<br>' %}
+              <span class="stage-tag">
+                <span class="stage-meta"><span>{{ venue_lines | first }}</span>{% if pub.highlight contains 'Oral' %}<span class="stage-badge stage-oral">Oral</span>{% endif %}</span>
+                {% for venue_line in venue_lines offset:1 %}<span class="stage-venue-detail">{{ venue_line }}</span>{% endfor %}
+              </span>
+              {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </details>
   </div>
   {% endif %}
 </section>
@@ -104,8 +94,10 @@ title: Home
 <!-- ========== PUBLICATIONS ========== -->
 {% assign papers = site.data.publications.papers | where: "selected", "y" %}
 <section class="wrap section" id="publications">
-  <h2 class="section-title">Publications</h2>
-  <p class="note"><sup>&Dagger;</sup> equal contribution</p>
+  <div class="publication-heading">
+    <h2 class="section-title">Publications</h2>
+    <p class="note"><sup>&Dagger;</sup> equal contribution</p>
+  </div>
 
   <div class="papers">
     {% for paper in papers %}
@@ -117,6 +109,7 @@ title: Home
       </div>
       {% endif %}
 
+      <h3 class="paper-title">{{ paper.title }}</h3>
       <div class="paper-body">
         <div class="paper-meta">
           {% if paper.tag %}<span class="badge-tag">{{ paper.tag }}</span>{% endif %}
@@ -127,9 +120,8 @@ title: Home
           {% for b in paper.extra_badges %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span>{% endfor %}
         </div>
 
-        <h3 class="paper-title">{{ paper.title }}</h3>
         {% if paper.team %}
-        <p class="paper-authors">{{ paper.team.before }} <button class="team-link" type="button" data-open="team-{{ paper.tag }}"><strong>{{ paper.team.name }}</strong> (Click to view {{ paper.team.count }} authors and contributions)</button> {{ paper.team.after }}</p>
+        <p class="paper-authors">{{ paper.team.before }} <button class="team-link" type="button" data-open="team-{{ paper.tag }}" aria-haspopup="dialog" aria-label="{{ paper.team.name | escape }}: view {{ paper.team.count }} authors and their contributions"><strong>{{ paper.team.name }}</strong> ({{ paper.team.count }} authors)</button> {{ paper.team.after }}</p>
         <dialog class="paper-dialog team-dialog" id="team-{{ paper.tag }}" aria-label="Members of {{ paper.team.name }}">
           <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
           <h4 class="team-title">Members of the {{ paper.team.name }} <span>(alphabetical order)</span></h4>
