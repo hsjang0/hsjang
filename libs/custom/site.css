@@ -3,6 +3,30 @@
    A single stylesheet. No CSS framework; tokens first, then components.
    ========================================================================= */
 
+@font-face {
+  font-family: "Fine Grid Sans";
+  src: url("../../assets/fonts/fine-grid-sans-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fine Grid Sans";
+  src: url("../../assets/fonts/fine-grid-sans-medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fine Grid Sans";
+  src: url("../../assets/fonts/fine-grid-sans-semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
 /* ---------- Design tokens ------------------------------------------------ */
 :root {
   color-scheme: light;
@@ -37,7 +61,7 @@
   --shadow-lg: 0 8px 28px -12px rgba(20, 20, 30, .22);
 
   --measure: 760px;
-  --font: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  --font: "Fine Grid Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
@@ -286,8 +310,6 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid var(--border);
 }
 
-/* Running prose is set in the display serif; the publication list below stays
-   in the sans, so structured data reads as data. */
 .prose {
   /* Full container width, so the paragraph's right edge matches the section
      rule above it and the publication rows below. */
