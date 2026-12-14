@@ -59,6 +59,7 @@ title: Home
             {% assign venue_kind = pub.venue_kind | default: 'preprint' %}
             {% if venue_text contains 'workshop' %}{% assign venue_kind = 'workshop' %}{% elsif venue_text contains 'preprint' %}{% assign venue_kind = 'preprint' %}{% endif %}
             <span class="stage-meta">
+              {% if pub.publication_type %}<strong class="publication-type">{{ pub.publication_type | escape }}</strong>{% endif %}
               <span class="stage-venue is-{{ venue_kind | escape }}">{{ v | strip | replace: '<br>', ' ' }}</span>
               {% if pub.highlight contains 'Oral' %}<span class="stage-oral">Oral</span>{% endif %}
             </span>
@@ -92,6 +93,7 @@ title: Home
         <article class="paper{% unless paper.image %} no-thumb{% endunless %}"{% if paper.tag %} id="{{ paper.tag }}"{% endif %}>
           <h3 class="paper-title">{{ paper.title }}</h3>
           <div class="paper-meta">
+            {% if paper.publication_type %}<strong class="publication-type">{{ paper.publication_type | escape }}</strong>{% endif %}
             <span class="badge{% if paper.venue_short contains 'Workshop' %} is-workshop{% elsif paper.venue_kind %} is-{{ paper.venue_kind | escape }}{% endif %}">
               {{ paper.venue_short }}{% if paper.year %} {{ paper.year }}{% endif %}
             </span>
@@ -194,6 +196,7 @@ title: Home
     }{% for paper in papers %},
     {
       "@type": "ScholarlyArticle",
+      {% if paper.publication_type %}"genre": {{ paper.publication_type | jsonify }},{% endif %}
       "headline": {{ paper.title | strip_html | jsonify }},
       "name": {{ paper.title | strip_html | jsonify }},
       "author": [

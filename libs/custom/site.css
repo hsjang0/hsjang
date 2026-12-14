@@ -236,6 +236,9 @@ p:last-child { margin-bottom: 0; }
 /* ---------- Publications ------------------------------------------------- */
 :root {
   --conference-bg: #cde9df;
+  --workshop-bg: #e5f2ec;
+  --report-bg: #f7dce1;
+  --report-ink: #792e43;
   --conference-ink: #164c3c;
   --journal-bg: #dfeaf6;
   --journal-ink: #274969;
@@ -244,6 +247,9 @@ p:last-child { margin-bottom: 0; }
 }
 :root[data-theme="dark"] {
   --conference-bg: #284c40;
+  --workshop-bg: #263b33;
+  --report-bg: #522e3a;
+  --report-ink: #f9dce3;
   --conference-ink: #ccf1df;
   --journal-bg: #2d4157;
   --journal-ink: #dcecff;
@@ -297,17 +303,18 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.42;
 }
 .badge { min-width: 0; }
-.badge.is-conference, .badge.is-journal, .badge.is-highlight, .badge.is-workshop {
+.publication-type { background: var(--report-bg); color: var(--report-ink); }
+.paper-meta .publication-type, .badge.is-conference, .badge.is-journal, .badge.is-highlight, .badge.is-workshop {
   padding: 2px 6px;
   line-height: 1.4;
   font-weight: 600;
 }
 .badge.is-conference { background: var(--conference-bg); color: var(--conference-ink); }
 .badge.is-highlight { background: var(--oral-bg); color: var(--oral-ink); }
-.badge.is-workshop {
-  color: var(--text-muted);
-  box-shadow: inset 0 0 0 1px var(--border-strong);
-  font-weight: 400;
+.badge.is-workshop, .stage-venue.is-workshop {
+  background: var(--workshop-bg);
+  color: var(--conference-ink);
+  font-weight: 500;
 }
 .badge.is-journal, .stage-venue.is-journal { background: var(--journal-bg); color: var(--journal-ink); }
 .paper-authors, .paper-note, .paper-venue { margin: 0 0 4px; line-height: 1.5; }
@@ -410,7 +417,7 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.35;
   color: var(--text-muted);
 }
-.stage-venue.is-conference, .stage-venue.is-journal, .stage-oral {
+.stage-meta .publication-type, .stage-venue.is-conference, .stage-venue.is-journal, .stage-oral {
   padding: 1px 4px;
   font-weight: 600;
 }
@@ -418,8 +425,6 @@ p:last-child { margin-bottom: 0; }
 .stage-oral { color: var(--oral-ink); background: var(--oral-bg); }
 .stage-venue.is-workshop {
   padding: 1px 4px;
-  border: 1px solid var(--border-strong);
-  font-weight: 500;
 }
 
 /* The small publication figures also open at reading size. */

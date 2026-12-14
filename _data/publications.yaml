@@ -8,6 +8,7 @@
 #   venue            : optional long-form venue line under the authors. Left unset
 #                      everywhere now, since the badge already names the venue
 #   venue_kind       : optional conference/journal/workshop badge palette
+#   publication_type : optional document type shown alongside the venue
 #   venue_short      : compact label shown in the venue badge
 #   year             : publication year (shown in the badge); omit it for work in
 #                      progress so the badge reads just the venue_short label
@@ -44,6 +45,7 @@ papers:
         - { role: "Kernel optimization", members: "Youngchan Kim<sup>4</sup>" }
         - { role: "Supervision", members: "Sungsoo Ahn<sup>1</sup>, Dongsu Han<sup>4,1</sup>, Sung Ju Hwang<sup>1</sup>, Ho Min Kim<sup>2</sup>, Woo Youn Kim<sup>3</sup>, Gyu Rie Lee<sup>2</sup>, Byung-Ha Oh<sup>2</sup>" }
       legend: "† Core contributor; ‡ Corresponding author; <sup>1</sup> KAIST AI; <sup>2</sup> KAIST Biological Sciences; <sup>3</sup> KAIST Chemistry; <sup>4</sup> KAIST Electrical Engineering."
+    publication_type: "Technical Report"
     venue_short: "bioRxiv"
     year: "2026"
     extra_badges:
@@ -52,7 +54,7 @@ papers:
     image: "/assets/publications/kfold_complex.png"
     image_alt: "Two unbound protein chains change conformation as they assemble into a complex."
     links:
-      - label: "Paper"
+      - label: "bioRxiv"
         url: "https://www.biorxiv.org/content/10.64898/2026.10.26.760299v1"
       - label: "PDF"
         url: "https://www.biorxiv.org/content/10.64898/2026.10.26.760299v1.full.pdf"
