@@ -68,7 +68,7 @@ papers:
     venue_short: "arXiv"
     year: "2026"
     extra_badges:
-      - { label: "Preliminary · NeurIPS 2026 AI4DD Workshop", kind: "workshop" }
+      - { label: "Workshop", kind: "workshop", venue: "NeurIPS 2026 AI4DD", note: "Preliminary" }
     selected: y
     image: "/assets/publications/soupfold.png"
     image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."

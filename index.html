@@ -53,13 +53,16 @@ title: Home
           <li>
             {% if p.tag %}
             {% assign pub = site.data.publications.papers | where: "tag", p.tag | first %}
-            {% if p.venue %}{% assign v = p.venue %}{% else %}{% capture v %}{{ pub.venue_short }}{% if pub.year %}&nbsp;{{ pub.year }}{% endif %}{% endcapture %}{% endif %}
+            {% assign stage_badge = nil %}
+            {% if p.badge_kind %}{% assign stage_badge = pub.extra_badges | where: "kind", p.badge_kind | first %}{% endif %}
+            {% if stage_badge %}{% assign v = stage_badge.label %}{% elsif p.venue %}{% assign v = p.venue %}{% else %}{% capture v %}{{ pub.venue_short }}{% if pub.year %}&nbsp;{{ pub.year }}{% endif %}{% endcapture %}{% endif %}
             <span class="stage-title"><a href="#{{ p.tag }}">{{ p.label }}</a></span>
             {% assign venue_text = v | strip | downcase %}
-            {% assign venue_kind = pub.venue_kind | default: 'preprint' %}
+            {% assign venue_kind = stage_badge.kind | default: pub.venue_kind | default: 'preprint' %}
             {% if venue_text contains 'workshop' %}{% assign venue_kind = 'workshop' %}{% elsif venue_text contains 'preprint' %}{% assign venue_kind = 'preprint' %}{% endif %}
-            <span class="stage-meta">
+            <span class="stage-meta{% if stage_badge.venue %} with-venue-detail{% endif %}">
               {% if pub.publication_type %}<strong class="publication-type">{{ pub.publication_type | escape }}</strong>{% endif %}
+              {% if stage_badge.venue %}{{ stage_badge.venue | escape }}{% endif %}
               <span class="stage-venue is-{{ venue_kind | escape }}">{{ v | strip | replace: '<br>', ' ' }}</span>
               {% if pub.highlight contains 'Oral' %}<span class="stage-oral">Oral</span>{% endif %}
             </span>
@@ -98,7 +101,9 @@ title: Home
               {{ paper.venue_short }}{% if paper.year %} {{ paper.year }}{% endif %}
             </span>
             {% if paper.highlight %}<span class="badge is-highlight">{{ paper.highlight }}</span>{% endif %}
-            {% for b in paper.extra_badges %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span>{% endfor %}
+            {% for b in paper.extra_badges %}
+            <span>{% if b.note %}{{ b.note | escape }} · {% endif %}{% if b.venue %}{{ b.venue | escape }} {% endif %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span></span>
+            {% endfor %}
           </div>
           {% if paper.image %}
           {% assign figure_url = paper.image | relative_url | append: '?v=' | append: art_version %}

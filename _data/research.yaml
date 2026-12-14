@@ -10,7 +10,7 @@
 #            Publications. Leave `tag` out for work that is not public yet.
 #            List the most recent work first. The venue line (e.g. NeurIPS
 #            2026) and an Oral mark are read from Publications; set `venue`
-#            here to use a shorter label than the publication badge.
+#            here to use a shorter label, or badge_kind to use an extra badge.
 stages:
   - name: "Target|Discovery"
     image: "/assets/research/stages/target-v2.png"
@@ -26,7 +26,7 @@ stages:
     status: active
     papers:
       - { tag: "P11", label: "K-Fold" }
-      - { tag: "P10", label: "Soup of representations", venue: "NeurIPS&nbsp;2026<br>AI4DD Workshop" }
+      - { tag: "P10", label: "Soup of representations", badge_kind: "workshop" }
       - { tag: "P9", label: "Pre-training representations" }
 
   - name: "Binding|Affinity"
@@ -39,7 +39,7 @@ stages:
     image_alt: "Two analogues share an aromatic scaffold. An added bond closes a side-chain ring."
     status: active
     papers:
-      - { tag: "P6", label: "Diversified generation", venue: "Preprint&nbsp;2025" }
+      - { tag: "P6", label: "Diversified generation" }
       - { tag: "P5", label: "Pessimistic discovery" }
       - { tag: "P4", label: "Credit assignments" }
       - { tag: "P2", label: "Latent space exploration", venue: "JCAMD&nbsp;2024" }
