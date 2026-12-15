@@ -29,7 +29,7 @@ stages:
       - { tag: "P10", label: "Soup of representations", badge_kind: "workshop" }
       - { tag: "P9", label: "Pre-training representations" }
 
-  - name: "Binding|Affinity"
+  - name: "Dynamics &|Affinity"
     image: "/assets/research/stages/affinity-v2.png"
     image_alt: "A ligand in a binding pocket sits beside a schematic saturation binding curve."
     status: planned
