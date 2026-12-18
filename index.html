@@ -101,7 +101,7 @@ title: Home
               {{ paper.venue_short }}{% if paper.year %} {{ paper.year }}{% endif %}
             </span>
             {% if paper.highlight %}<span class="badge is-highlight">{{ paper.highlight }}</span>{% endif %}
-            {% if paper.review_ranking %}<a class="review-ranking" href="{{ paper.review_ranking.url | escape }}">{{ paper.review_ranking.label | escape }}</a>{% endif %}
+            {% if paper.review_ranking %}<span class="review-ranking"><span aria-hidden="true">· </span>{{ paper.review_ranking | escape }}</span>{% endif %}
             {% for b in paper.extra_badges %}
             <span>{% if b.note %}{{ b.note | escape }} · {% endif %}{% if b.venue %}{{ b.venue | escape }} {% endif %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span></span>
             {% endfor %}

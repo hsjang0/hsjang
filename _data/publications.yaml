@@ -14,7 +14,7 @@
 #                      progress so the badge reads just the venue_short label
 #   highlight        : optional distinction badge, e.g. "Oral · 85/7,262 (1.16%)"
 #   highlight_short  : optional compact wording in the DDE
-#   review_ranking   : optional {label, url} linking to the review-score distribution
+#   review_ranking   : optional percentile and submission count beside the review badge
 #   extra_badges     : optional list of {label, kind}; kind "workshop" or "conference"
 #                      colours it, e.g. a preliminary workshop version
 #   note             : optional small line under the authors, for things that
@@ -70,11 +70,9 @@ papers:
     venue_kind: "conference"
     venue_short: "ICLR"
     year: "2027"
-    highlight: "Maximum review scores"
+    highlight: "Perfect scores from all three reviewers"
     highlight_short: "Top <0.1%"
-    review_ranking:
-      label: "Top <0.1% of 42,790 submissions"
-      url: "https://miraymen.github.io/iclr27_analysis/#id=Jn7WiQ9LtS"
+    review_ranking: "Top <0.1% of 42K submissions"
     selected: y
     image: "/assets/publications/soupfold.png"
     image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."

@@ -311,13 +311,7 @@ p:last-child { margin-bottom: 0; }
 }
 .badge.is-conference { background: var(--conference-bg); color: var(--conference-ink); }
 .badge.is-highlight { background: var(--oral-bg); color: var(--oral-ink); }
-.review-ranking {
-  color: var(--text-muted);
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 3px;
-}
-.review-ranking:hover { color: var(--accent-text); }
+.review-ranking > span { margin-inline-end: .2em; }
 .badge.is-workshop, .stage-venue.is-workshop {
   display: inline-block;
   white-space: nowrap;
