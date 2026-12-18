@@ -313,7 +313,7 @@ p:last-child { margin-bottom: 0; }
 .badge.is-highlight { background: var(--oral-bg); color: var(--oral-ink); }
 .review-ranking { display: inline-block; font-weight: 500; }
 .review-ranking > span { margin-inline: .12em; }
-.review-ranking strong { font-weight: 750; }
+.badge.is-highlight, .review-ranking strong { font-weight: 750; }
 .badge.is-workshop, .stage-venue.is-workshop {
   display: inline-block;
   white-space: nowrap;
@@ -427,7 +427,7 @@ p:last-child { margin-bottom: 0; }
   font-weight: 600;
 }
 .stage-venue.is-conference { color: var(--conference-ink); background: var(--conference-bg); }
-.stage-highlight { color: var(--oral-ink); background: var(--oral-bg); }
+.stage-highlight { color: var(--oral-ink); background: var(--oral-bg); font-weight: 750; }
 .stage-venue.is-workshop {
   padding: 1px 4px;
 }
