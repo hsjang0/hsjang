@@ -311,6 +311,13 @@ p:last-child { margin-bottom: 0; }
 }
 .badge.is-conference { background: var(--conference-bg); color: var(--conference-ink); }
 .badge.is-highlight { background: var(--oral-bg); color: var(--oral-ink); }
+.review-ranking {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.review-ranking:hover { color: var(--accent-text); }
 .badge.is-workshop, .stage-venue.is-workshop {
   display: inline-block;
   white-space: nowrap;
@@ -419,12 +426,12 @@ p:last-child { margin-bottom: 0; }
   line-height: 1.35;
   color: var(--text-muted);
 }
-.stage-meta .publication-type, .stage-venue.is-conference, .stage-venue.is-journal, .stage-oral {
+.stage-meta .publication-type, .stage-venue.is-conference, .stage-venue.is-journal, .stage-highlight {
   padding: 1px 4px;
   font-weight: 600;
 }
 .stage-venue.is-conference { color: var(--conference-ink); background: var(--conference-bg); }
-.stage-oral { color: var(--oral-ink); background: var(--oral-bg); }
+.stage-highlight { color: var(--oral-ink); background: var(--oral-bg); }
 .stage-venue.is-workshop {
   padding: 1px 4px;
 }

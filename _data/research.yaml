@@ -25,8 +25,8 @@ stages:
     image_alt: "A short sequence of residues leads to the folded ribbon structure of ubiquitin."
     status: active
     papers:
+      - { tag: "P10", label: "Soup of representations" }
       - { tag: "P11", label: "K-Fold" }
-      - { tag: "P10", label: "Soup of representations", badge_kind: "workshop" }
       - { tag: "P9", label: "Pre-training representations" }
 
   - name: "Dynamics &|Affinity"

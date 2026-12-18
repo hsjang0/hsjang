@@ -12,7 +12,9 @@
 #   venue_short      : compact label shown in the venue badge
 #   year             : publication year (shown in the badge); omit it for work in
 #                      progress so the badge reads just the venue_short label
-#   highlight        : optional separate presentation badge, e.g. "Oral, 1.16%"
+#   highlight        : optional distinction badge, e.g. "Oral · 85/7,262 (1.16%)"
+#   highlight_short  : optional compact wording in the DDE
+#   review_ranking   : optional {label, url} linking to the review-score distribution
 #   extra_badges     : optional list of {label, kind}; kind "workshop" or "conference"
 #                      colours it, e.g. a preliminary workshop version
 #   note             : optional small line under the authors, for things that
@@ -65,8 +67,14 @@ papers:
     title: "Co-folding with a Soup of Representations"
     authors: "<span class='me'>Hyosoon Jang</span>, Taewon Kim, Sungsoo Ahn"
     author_role: "first"
-    venue_short: "arXiv"
-    year: "2026"
+    venue_kind: "conference"
+    venue_short: "ICLR"
+    year: "2027"
+    highlight: "Maximum review scores"
+    highlight_short: "Top <0.1%"
+    review_ranking:
+      label: "Top <0.1% of 42,790 submissions"
+      url: "https://miraymen.github.io/iclr27_analysis/#id=Jn7WiQ9LtS"
     extra_badges:
       - { label: "Workshop", kind: "workshop", venue: "NeurIPS 2026 AI4DD", note: "Preliminary" }
     selected: y
@@ -78,6 +86,8 @@ papers:
     links:
       - label: "Paper"
         url: "/assets/publications/soupfold.pdf"
+      - label: "OpenReview"
+        url: "https://openreview.net/forum?id=Jn7WiQ9LtS"
       - label: "arXiv"
         url: "https://arxiv.org/abs/2609.15552"
       - label: "Code"

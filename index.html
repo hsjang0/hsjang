@@ -64,7 +64,7 @@ title: Home
               {% if pub.publication_type %}<strong class="publication-type">{{ pub.publication_type | escape }}</strong>{% endif %}
               {% if stage_badge.venue %}{{ stage_badge.venue | escape }}{% endif %}
               <span class="stage-venue is-{{ venue_kind | escape }}">{{ v | strip | replace: '<br>', ' ' }}</span>
-              {% if pub.highlight contains 'Oral' %}<span class="stage-oral">Oral</span>{% endif %}
+              {% if pub.highlight %}<span class="stage-highlight" title="{{ pub.highlight | escape }}">{{ pub.highlight_short | default: pub.highlight | split: ' · ' | first | escape }}</span>{% endif %}
             </span>
             {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
           </li>
@@ -101,6 +101,7 @@ title: Home
               {{ paper.venue_short }}{% if paper.year %} {{ paper.year }}{% endif %}
             </span>
             {% if paper.highlight %}<span class="badge is-highlight">{{ paper.highlight }}</span>{% endif %}
+            {% if paper.review_ranking %}<a class="review-ranking" href="{{ paper.review_ranking.url | escape }}">{{ paper.review_ranking.label | escape }}</a>{% endif %}
             {% for b in paper.extra_badges %}
             <span>{% if b.note %}{{ b.note | escape }} · {% endif %}{% if b.venue %}{{ b.venue | escape }} {% endif %}<span class="badge is-{{ b.kind | default: 'plain' }}">{{ b.label }}</span></span>
             {% endfor %}
