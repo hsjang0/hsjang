@@ -66,7 +66,14 @@ title: Home
                 {% if stage_badge.venue %}{{ stage_badge.venue | escape }}{% endif %}
                 <span class="stage-venue is-{{ venue_kind | escape }}">{{ v | strip | replace: '<br>', ' ' }}</span>
               {% endunless %}
-              {% if pub.highlight %}<span class="stage-highlight" title="{{ pub.highlight | escape }}">{{ pub.highlight_short | default: pub.highlight | escape }}</span>{% endif %}
+              {% if pub.highlight %}
+                {% assign stage_highlight = pub.highlight_short | default: pub.highlight %}
+                {% if pub.ranking.url and stage_highlight == pub.ranking.label %}
+                <a class="stage-highlight ranking-link" href="{{ pub.ranking.url | escape }}" target="_blank" rel="noopener" title="{{ pub.highlight | escape }}">{{ stage_highlight | escape }}</a>
+                {% else %}
+                <span class="stage-highlight" title="{{ pub.highlight | escape }}">{{ stage_highlight | escape }}</span>
+                {% endif %}
+              {% endif %}
             </span>
             {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}
           </li>
@@ -106,7 +113,15 @@ title: Home
             <span class="badge is-highlight">
               {{ paper.highlight | escape }}
               {% if paper.ranking %}
-              <span class="review-ranking"><span aria-hidden="true">·</span> <strong>{{ paper.ranking.label | escape }}</strong> of {{ paper.ranking.submissions | escape }} submissions</span>
+              <span class="review-ranking">
+                <span aria-hidden="true">·</span>
+                {% if paper.ranking.url %}
+                <a class="ranking-link" href="{{ paper.ranking.url | escape }}" target="_blank" rel="noopener"><strong>{{ paper.ranking.label | escape }}</strong></a>
+                {% else %}
+                <strong>{{ paper.ranking.label | escape }}</strong>
+                {% endif %}
+                of {{ paper.ranking.submissions | escape }} submissions
+              </span>
               {% endif %}
             </span>
             {% endif %}

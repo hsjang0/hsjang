@@ -315,6 +315,13 @@ p:last-child { margin-bottom: 0; }
 .review-ranking { display: inline-block; font-weight: 500; }
 .review-ranking > span { margin-inline: .12em; }
 .badge.is-highlight, .review-ranking strong { font-weight: 750; }
+.ranking-link {
+  color: var(--oral-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+  text-underline-offset: 2px;
+}
+.ranking-link:hover { text-decoration-color: currentColor; }
 .badge.is-workshop, .stage-venue.is-workshop {
   display: inline-block;
   white-space: nowrap;

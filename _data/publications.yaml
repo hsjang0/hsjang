@@ -14,7 +14,7 @@
 #                      progress so the badge reads just the venue_short label
 #   highlight        : optional distinction badge, e.g. "Oral"
 #   highlight_short  : optional compact wording in the DDE
-#   ranking          : optional {label, submissions} shown inside the distinction badge
+#   ranking          : optional {label, submissions, url} with an optional source link
 #   extra_badges     : optional list of {label, kind}; kind "workshop" or "conference"
 #                      colours it, e.g. a preliminary workshop version
 #   note             : optional small line under the authors, for things that
@@ -72,7 +72,7 @@ papers:
     year: "2027"
     highlight: "Highest review scores"
     highlight_short: "Top <0.1%"
-    ranking: { label: "Top <0.1%", submissions: "42K" }
+    ranking: { label: "Top <0.1%", submissions: "42K", url: "https://hrrs.ai/iclr-2027/" }
     selected: y
     image: "/assets/publications/soupfold.png"
     image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."
