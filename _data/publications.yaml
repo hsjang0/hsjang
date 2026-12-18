@@ -70,7 +70,7 @@ papers:
     venue_kind: "conference"
     venue_short: "ICLR"
     year: "2027"
-    highlight: "Perfect scores from all three reviewers"
+    highlight: "Highest review scores"
     highlight_short: "Top <0.1%"
     review_ranking: "Top <0.1% of 42K submissions"
     selected: y
