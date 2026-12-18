@@ -311,7 +311,9 @@ p:last-child { margin-bottom: 0; }
 }
 .badge.is-conference { background: var(--conference-bg); color: var(--conference-ink); }
 .badge.is-highlight { background: var(--oral-bg); color: var(--oral-ink); }
-.review-ranking > span { margin-inline-end: .2em; }
+.review-ranking { display: inline-block; font-weight: 500; }
+.review-ranking > span { margin-inline: .12em; }
+.review-ranking strong { font-weight: 750; }
 .badge.is-workshop, .stage-venue.is-workshop {
   display: inline-block;
   white-space: nowrap;
@@ -629,6 +631,8 @@ a.paper-thumb { position: relative; display: block; cursor: zoom-in; }
 }
 @media (max-width: 360px) {
   .wrap { padding-inline: 16px; }
+  .review-ranking { display: block; }
+  .review-ranking > span { display: none; }
   .hero { column-gap: 12px; }
   .hero { grid-template-columns: minmax(0,1fr) 66px; }
   .hero-links { column-gap: 10px; font-size: 12.5px; }

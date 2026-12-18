@@ -12,9 +12,9 @@
 #   venue_short      : compact label shown in the venue badge
 #   year             : publication year (shown in the badge); omit it for work in
 #                      progress so the badge reads just the venue_short label
-#   highlight        : optional distinction badge, e.g. "Oral · 85/7,262 (1.16%)"
+#   highlight        : optional distinction badge, e.g. "Oral"
 #   highlight_short  : optional compact wording in the DDE
-#   review_ranking   : optional percentile and submission count beside the review badge
+#   ranking          : optional {label, submissions} shown inside the distinction badge
 #   extra_badges     : optional list of {label, kind}; kind "workshop" or "conference"
 #                      colours it, e.g. a preliminary workshop version
 #   note             : optional small line under the authors, for things that
@@ -72,7 +72,7 @@ papers:
     year: "2027"
     highlight: "Highest review scores"
     highlight_short: "Top <0.1%"
-    review_ranking: "Top <0.1% of 42K submissions"
+    ranking: { label: "Top <0.1%", submissions: "42K" }
     selected: y
     image: "/assets/publications/soupfold.png"
     image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."
@@ -191,7 +191,8 @@ papers:
     author_role: "first"
     venue_short: "ICLR"
     year: "2024"
-    highlight: "Oral · 85/7,262 (1.16%)"
+    highlight: "Oral"
+    ranking: { label: "Top 1%", submissions: "7,262" }
     selected: y
     image: "/assets/publications/LED_GFlowNet-13.png"
     image_alt: "As an object is assembled, the model learns how much each step contributes to its final energy."
