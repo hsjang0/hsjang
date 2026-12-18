@@ -27,7 +27,7 @@ title: Home
   <section id="about" class="about-intro" aria-labelledby="about-heading">
     <h2 class="section-title" id="about-heading">About</h2>
     <div class="prose">
-      <p class="research-goal">My goal is to build an in-house drug design engine that anyone can access and use.</p>
+      <p class="research-goal">My goal is to build an open, <span class="keep-together">end-to-end</span> drug design engine that anyone can access, use, and build upon.</p>
       <p>As cutting-edge models in drug discovery are increasingly kept proprietary or released under restrictive licenses, the gap between industry and open research keeps widening. I want to help close it.</p>
     </div>
   </section>
@@ -62,8 +62,10 @@ title: Home
             {% if venue_text contains 'workshop' %}{% assign venue_kind = 'workshop' %}{% elsif venue_text contains 'preprint' %}{% assign venue_kind = 'preprint' %}{% endif %}
             <span class="stage-meta{% if stage_badge.venue %} with-venue-detail{% endif %}">
               {% if pub.publication_type %}<strong class="publication-type">{{ pub.publication_type | escape }}</strong>{% endif %}
-              {% if stage_badge.venue %}{{ stage_badge.venue | escape }}{% endif %}
-              <span class="stage-venue is-{{ venue_kind | escape }}">{{ v | strip | replace: '<br>', ' ' }}</span>
+              {% unless p.venue == false %}
+                {% if stage_badge.venue %}{{ stage_badge.venue | escape }}{% endif %}
+                <span class="stage-venue is-{{ venue_kind | escape }}">{{ v | strip | replace: '<br>', ' ' }}</span>
+              {% endunless %}
               {% if pub.highlight %}<span class="stage-highlight" title="{{ pub.highlight | escape }}">{{ pub.highlight_short | default: pub.highlight | escape }}</span>{% endif %}
             </span>
             {% else %}<span class="stage-title">{{ p.label }}</span><span class="stage-tag">Ongoing</span>{% endif %}

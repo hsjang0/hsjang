@@ -10,7 +10,8 @@
 #            Publications. Leave `tag` out for work that is not public yet.
 #            List the most recent work first. The venue line (e.g. NeurIPS
 #            2026) and an Oral mark are read from Publications; set `venue`
-#            here to use a shorter label, or badge_kind to use an extra badge.
+#            here to use a shorter label or false to omit the venue.
+#            Use badge_kind to show an extra badge.
 stages:
   - name: "Target|Discovery"
     image: "/assets/research/stages/target-v2.png"
@@ -26,7 +27,7 @@ stages:
     status: active
     papers:
       - { tag: "P10", label: "Soup of representations" }
-      - { tag: "P11", label: "K-Fold" }
+      - { tag: "P11", label: "K-Fold", venue: false }
       - { tag: "P9", label: "Pre-training representations" }
 
   - name: "Dynamics &|Affinity"
