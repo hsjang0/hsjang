@@ -75,8 +75,6 @@ papers:
     review_ranking:
       label: "Top <0.1% of 42,790 submissions"
       url: "https://miraymen.github.io/iclr27_analysis/#id=Jn7WiQ9LtS"
-    extra_badges:
-      - { label: "Workshop", kind: "workshop", venue: "NeurIPS 2026 AI4DD", note: "Preliminary" }
     selected: y
     image: "/assets/publications/soupfold.png"
     image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."
