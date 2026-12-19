@@ -72,7 +72,10 @@ papers:
     year: "2027"
     highlight: "Highest review scores"
     highlight_short: "Top <0.1%"
-    ranking: { label: "Top <0.1%", submissions: "42K", url: "https://hrrs.ai/iclr-2027/" }
+    ranking:
+      label: "Top <0.1%"
+      submissions: "42K"
+      url: "https://papercopilot.com/statistics/iclr-statistics/iclr-2027-statistics/?chart=score-table&source=openreview&view=table"
     selected: y
     image: "/assets/publications/soupfold.png"
     image_alt: "Representations from AlphaFold3, Protenix and ESMFold2 pass through separate transfer networks and join the OpenDDE representation to condition structure diffusion."
