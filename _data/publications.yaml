@@ -85,8 +85,6 @@ papers:
     links:
       - label: "Paper"
         url: "/assets/publications/soupfold.pdf"
-      - label: "OpenReview"
-        url: "https://openreview.net/forum?id=Jn7WiQ9LtS"
       - label: "arXiv"
         url: "https://arxiv.org/abs/2609.15552"
       - label: "Code"
