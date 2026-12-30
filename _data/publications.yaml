@@ -36,7 +36,7 @@ papers:
     year: "2026"
     selected: y
     image: "/assets/publications/talkfold.png"
-    image_alt: "A prompt to adopt the resting state steers the predicted Hsp21 assembly from a four-chain ring to a three-chain ring."
+    image_alt: "Predicted F₁-ATPase shaft rotation is +3.5° without steering and +25.6° with TalkFold."
     links:
       - label: "Paper"
         url: "https://arxiv.org/pdf/2612.45825"

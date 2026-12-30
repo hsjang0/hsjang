@@ -27,12 +27,13 @@ stages:
     status: active
     papers:
       - { tag: "P10", label: "Soup of representations" }
+      - { tag: "P12", label: "TalkFold" }
       - { tag: "P11", label: "K-Fold", venue: false }
       - { tag: "P9", label: "Pre-training representations" }
 
   - name: "Dynamics &|Affinity"
-    image: "/assets/research/stages/affinity-v2.png"
-    image_alt: "A ligand in a binding pocket sits beside a schematic saturation binding curve."
+    image: "/assets/research/stages/dynamics-affinity.png"
+    image_alt: "A rotating molecular motor beside a saturation binding curve."
     status: active
     papers:
       - { tag: "P12", label: "TalkFold" }
