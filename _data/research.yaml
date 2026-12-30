@@ -33,7 +33,9 @@ stages:
   - name: "Dynamics &|Affinity"
     image: "/assets/research/stages/affinity-v2.png"
     image_alt: "A ligand in a binding pocket sits beside a schematic saturation binding curve."
-    status: planned
+    status: active
+    papers:
+      - { tag: "P12", label: "TalkFold" }
 
   - name: "Design &|Optimization"
     image: "/assets/research/stages/design-v2.png"

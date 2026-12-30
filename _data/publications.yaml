@@ -29,6 +29,22 @@
 #   selected         : "y" to show on the home page
 papers:
 
+  - tag: "P12"
+    title: "TalkFold: Steering Pretrained Co-folding Models with Frontier Language Models"
+    authors: "Taewon Kim, <span class='me'>Hyosoon Jang</span>, Sungsoo Ahn"
+    venue_short: "arXiv"
+    year: "2026"
+    selected: y
+    image: "/assets/publications/talkfold.png"
+    image_alt: "A prompt to adopt the resting state steers the predicted Hsp21 assembly from a four-chain ring to a three-chain ring."
+    links:
+      - label: "Paper"
+        url: "https://arxiv.org/pdf/2612.45825"
+      - label: "arXiv"
+        url: "https://arxiv.org/abs/2612.45825"
+      - label: "Code"
+        url: "https://github.com/holymollyhao/talkfold"
+
   - tag: "P11"
     title: "Predicting Conformational Changes Induced by Biomolecular Interactions"
     authors: "Team KAIST (33 authors in alphabetical order)"
