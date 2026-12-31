@@ -34,7 +34,7 @@ stages:
   - name: "Dynamics &|Affinity"
     image: "/assets/research/stages/dynamics-affinity.png"
     image_alt: "A rotating molecular motor beside a saturation binding curve."
-    status: active
+    status: explore
     papers:
       - { tag: "P12", label: "TalkFold" }
 
