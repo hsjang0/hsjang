@@ -37,6 +37,7 @@ stages:
     status: explore
     papers:
       - { tag: "P12", label: "TalkFold" }
+      - { tag: "P11", label: "K-Fold", venue: false }
 
   - name: "Design &|Optimization"
     image: "/assets/research/stages/design-v2.png"
