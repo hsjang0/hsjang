@@ -27,8 +27,8 @@ stages:
     status: active
     papers:
       - { tag: "P10", label: "Soup of representations" }
-      - { tag: "P12", label: "TalkFold" }
-      - { tag: "P11", label: "K-Fold", venue: false }
+      - { tag: "P12", label: "LLM-based steering" }
+      - { tag: "P11", label: "Apo-to-holo modeling", venue: false }
       - { tag: "P9", label: "Pre-training representations" }
 
   - name: "Dynamics &|Affinity"
@@ -36,8 +36,8 @@ stages:
     image_alt: "A rotating molecular motor beside a saturation binding curve."
     status: explore
     papers:
-      - { tag: "P12", label: "TalkFold" }
-      - { tag: "P11", label: "K-Fold", venue: false }
+      - { tag: "P12", label: "LLM-based steering" }
+      - { tag: "P11", label: "Apo-to-holo modeling", venue: false }
 
   - name: "Design &|Optimization"
     image: "/assets/research/stages/design-v2.png"
